@@ -120,13 +120,17 @@ window.TRAVEL_HUB.research = (() => {
   const order = {
     place: 'po-seok-jeong', checked: '2026-12-24', min: 4, max: 10,
     title: 'What to order at Po Seok Jeong',
-    sub: 'Six ways to order. Pick one, then switch things on or off: the dishes and every price follow. Prices are from the restaurant’s menu, plus 30% for tax and tip.',
+    sub: 'Seven ways to order. Pick one, then switch things on or off: the dishes and every price follow. Prices are from the restaurant’s menu, plus 30% for tax and tip.',
     extra: 1, perShared: 2,          // one meat order each plus one, and one shared dish for every two people
     menu: PSJ_MENU,
     // dishes are added in this order until the group has enough
     presets: [
       { id: 'usual', label: 'The usual', tag: 'Normal for a group', why: 'The normal amount for a group, with something to share at the start and stew and noodles to finish.',
         grill: ['platter', 'pork-belly', 'bulgogi', 'pork-belly', 'pork-ribs', 'galbi', 'brisket'], shared: PSJ_SHARED },
+      { id: 'full', label: 'Everyone full', tag: 'Best value on beef', extra: 2, perShared: 3,
+        why: 'Two more meat orders than the usual for about the same price. It’s nearly all bulgogi and thin brisket at $25, with little pork. The platter costs more per order, so it’s an optional switch below.',
+        grill: ['bulgogi', 'brisket', 'bulgogi', 'brisket', 'pork-belly', 'bulgogi', 'brisket', 'bulgogi', 'brisket', 'bulgogi', 'pork-belly', 'brisket', 'bulgogi', 'brisket'],
+        shared: ['soybean-stew', 'cold-noodles', 'cold-noodles', 'seafood-pancake', 'steamed-egg'] },
       { id: 'value', label: 'Lower cost', why: 'The same amount of food as the usual, from the cuts that cost $23 to $25.',
         grill: ['brisket', 'pork-belly', 'bulgogi', 'pork-shoulder', 'brisket', 'pork-belly', 'bulgogi', 'pork-ribs'], shared: ['dumplings', 'soybean-stew', 'cold-noodles', 'steamed-egg', 'cold-noodles'] },
       { id: 'variety', label: 'A bit of everything', why: 'As many different cuts as possible, duck and tongue included, plus the tartare and steamed egg that food writer Dennis Lee liked best.',
@@ -142,6 +146,7 @@ window.TRAVEL_HUB.research = (() => {
       { id: 'pork', label: 'No pork', avoid: 'pork' },
       { id: 'spicy', label: 'No spicy', avoid: 'spicy' },
       { id: 'seafood', label: 'No seafood', avoid: 'seafood' },
+      { id: 'platter', label: 'Rib & Roll platter', note: 'for 5 meat orders', set: 'platter' },
       { id: 'meat', label: 'More meat', note: '2 more orders', meat: 2 },
       { id: 'sides', label: 'More sides', note: '3 more dishes', sides: 3 },
       { id: 'veg', label: 'One vegetarian', note: 'bibimbap, not meat', instead: 'bibimbap' },
@@ -151,7 +156,7 @@ window.TRAVEL_HUB.research = (() => {
     why: [
       'Dining guides say to start with one meat order each and get more if you are still hungry. Two nearby restaurants’ group sets come to 1 and 1¼ each.',
       'The Rib & Roll platter counts as five meat orders. The menu’s heading and the restaurant’s January newspaper ad both say it serves 4 to 5. One line of the menu says 3.',
-      'Is the platter worth it? Its two galbi and brisket cost $109 on their own, so the chuck flap tail and 8 shrimp come to about $50 if the portions match. You can’t order either of those alone.',
+      'Is the platter worth it? Its two galbi and brisket cost $109 on their own, so the chuck flap tail and 8 shrimp come to about $50 if the portions match. That’s fair if you want short rib, but five $25 orders cost $34 less.',
       'Small side dishes (banchan) come with the meal, so “More sides” means extra dishes you pay for.'
     ],
     ask: [

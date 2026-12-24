@@ -195,6 +195,8 @@ button { cursor: pointer; }
 .switch.sm .track::after { width: 16px; height: 16px; }
 .switch.sm input:checked + .track::after { transform: translateX(16px); }
 .switch.sm { align-items: center; }
+.switch:has(input:disabled) { cursor: default; }
+.switch input:disabled + .track { opacity: .5; }
 
 .chk { position: relative; display: flex; gap: 10px; align-items: flex-start; cursor: pointer; padding: 6px 0; }
 .chk input { position: absolute; opacity: 0; width: 1px; height: 1px; }
@@ -791,6 +793,7 @@ a.fchip, a.btn { text-decoration: none; }
 .od-people { display: flex; align-items: center; gap: 10px; }
 .od-n { min-width: 1.4em; text-align: center; font-size: 1.25rem; }
 .od .pick-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.od .pick-row > :last-child:nth-child(3n + 1) { grid-column: 1 / -1; }
 .od .pick-p small { white-space: nowrap; }
 .od .pick-why { margin-top: 0; min-height: 0; }
 .od-switches { display: grid; grid-template-columns: repeat(auto-fill, minmax(172px, 1fr)); gap: 12px 16px; margin-top: 10px; }
@@ -826,6 +829,8 @@ button.od-photo { cursor: zoom-in; }
 @container (min-width: 900px) { .od { grid-template-columns: minmax(0, 1fr) 430px; } }
 @container (max-width: 560px) {
   .od .pick-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .od .pick-row > :last-child:nth-child(n) { grid-column: auto; }
+  .od .pick-row > :last-child:nth-child(2n + 1) { grid-column: 1 / -1; }
   .od .pick { padding: 12px; }
   .od .pick-p small { display: block; }
   .od-card { padding: 10px 10px 14px; }

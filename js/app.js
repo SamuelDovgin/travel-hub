@@ -360,7 +360,7 @@
     const known = (ids) => strings(ids).filter((id) => dish[id]);
     menu.forEach((d) => { d.swap = known(d.swap); d.parts = known(d.parts); });
     const presets = arr(o.presets).map((p) => ({
-      id: str(p && p.id), label: str(p && p.label), tag: str(p && p.tag), why: str(p && p.why), extra: Math.round(num(p && p.extra) || 0),
+      id: str(p && p.id), label: str(p && p.label), tag: str(p && p.tag), why: str(p && p.why), extra: Math.round(num(p && p.extra) || 0), perShared: count(p && p.perShared),
       each: known([p && p.each])[0] || '', grill: known(p && p.grill), shared: known(p && p.shared)
     })).filter((p) => p.id && p.label && (p.each || p.grill.length));
     if (!presets.length) return null;
@@ -369,7 +369,7 @@
       extra: count(o.extra), perShared: count(o.perShared) || 2, menu: menu, dish: dish, presets: presets, sides: known(o.sides), why: strings(o.why), ask: strings(o.ask),
       toggles: arr(o.toggles).map((x) => ({
         id: str(x && x.id), label: str(x && x.label), note: str(x && x.note), avoid: str(x && x.avoid), meat: count(x && x.meat), sides: count(x && x.sides),
-        each: known([x && x.each])[0] || '', instead: known([x && x.instead])[0] || ''
+        each: known([x && x.each])[0] || '', instead: known([x && x.instead])[0] || '', set: known([x && x.set])[0] || ''
       })).filter((x) => x.id && x.label)
     };
   }
@@ -1892,13 +1892,13 @@
   /* What to order at one place. A preset, the toggles and the head count make the order; `tweak` holds the amounts changed by hand. */
   const orderState = (t) => state.order[t.id] || (state.order[t.id] = { preset: t.order.presets[0].id, people: t.party.size, on: {}, tweak: {}, more: false, copied: '' });
   /* Meat: one order each plus `extra`. Shared dishes: one for every `perShared` people. A dish that a toggle rules out is replaced by its
-     `parts` (a set) or by the next of its `swap` dishes. */
+     `parts` (a set) or by the next of its `swap` dishes. A toggle's `set` goes on the grill first, unless the preset already has it. */
   function planOrder(t, preset, people, on, tweak) {
     const o = t.order, active = o.toggles.filter((x) => on[x.id]);
     const skip = active.map((x) => x.avoid).filter(Boolean), add = (k) => sum(active.map((x) => x[k]));
     const ok = (id) => !o.dish[id].has.some((h) => skip.indexOf(h) >= 0);
     const weight = (id) => o.dish[id].meat || 1;
-    const qty = Object.create(null), turn = {}, swaps = {};
+    const qty = Object.create(null), turn = {}, swaps = {}, placed = {};
     const put = (id, n) => { qty[id] = (qty[id] || 0) + n; };
     const fit = (id) => {
       if (ok(id)) return [id];
@@ -1916,13 +1916,15 @@
         if (w > 1 && (i >= list.length || n + w > target + 1)) continue;
         const got = fit(id);
         got.forEach((x) => put(x, 1));
+        placed[id] = true;
         n += sum(got.map(weight));
       }
     };
     const eaters = people - active.filter((x) => x.instead).length;
     if (preset.each) put(preset.each, eaters);
-    fill(preset.grill, (preset.each ? 0 : eaters) + o.extra + preset.extra + add('meat'));
-    fill(preset.shared, Math.ceil(people / o.perShared));
+    const sets = active.map((x) => x.set).filter((id) => id && preset.grill.indexOf(id) < 0);
+    fill(sets.concat(preset.grill), (preset.each ? 0 : eaters) + o.extra + preset.extra + add('meat'));
+    fill(preset.shared, Math.ceil(people / (preset.perShared || o.perShared)));
     active.forEach((x) => { if (x.instead) put(x.instead, 1); if (x.each) put(x.each, people); });
     let left = add('sides');
     const more = o.sides.filter(ok);
@@ -1932,7 +1934,7 @@
     const rows = o.menu.filter((d) => d.id in qty).map((d) => ({ d: d, n: qty[d.id] }));
     const tally = (c) => sum(rows.map((r) => (r.d.course === c ? r.n * (c === 'grill' ? weight(r.d.id) : 1) : 0)));
     const food = sum(rows.map((r) => r.n * r.d.price));
-    return { rows: rows, food: food, total: Math.round(food * (1 + t.party.addOn)), grill: tally('grill'), shared: tally('side') + tally('finish'), plates: tally('plate'), swaps: swaps, ok: ok };
+    return { rows: rows, food: food, total: Math.round(food * (1 + t.party.addOn)), grill: tally('grill'), shared: tally('side') + tally('finish'), plates: tally('plate'), swaps: swaps, placed: placed, ok: ok };
   }
   const orderPreset = (t) => findById(t.order.presets, orderState(t).preset) || t.order.presets[0];
   const currentOrder = (t) => { const s = orderState(t); return planOrder(t, orderPreset(t), s.people, s.on, s.tweak); };
@@ -1955,8 +1957,10 @@
       const flip = Object.assign({}, s.on, { [x.id]: !s.on[x.id] });
       const other = planOrder(t, now, s.people, flip, s.tweak), off = s.on[x.id] ? other : cur, diff = (other.total - cur.total) * (s.on[x.id] ? -1 : 1);
       const none = x.avoid && !off.rows.some((r) => r.n && r.d.has.indexOf(x.avoid) >= 0);
-      return '<label class="switch sm"><input type="checkbox" data-field="order" data-id="' + esc(x.id) + '" data-fid="order:' + esc(x.id) + '"' + (s.on[x.id] ? ' checked' : '') + '><span class="track" aria-hidden="true"></span>' +
-        '<span class="switch-l">' + esc(x.label) + '<small>' + (x.note ? esc(x.note) + ', ' : '') + (none ? 'none in this order' : diff ? signed(diff) : 'same price') + '</small></span></label>';
+      // a set the preset already has, or one that is too big for it, cannot be switched
+      const has = x.set && now.grill.indexOf(x.set) >= 0, fixed = !x.set ? '' : has ? (cur.ok(x.set) ? 'already in this one' : 'swapped, see below') : (s.on[x.id] ? cur : other).placed[x.set] ? '' : 'not with this one';
+      return '<label class="switch sm"><input type="checkbox" data-field="order" data-id="' + esc(x.id) + '" data-fid="order:' + esc(x.id) + '"' + (has || (s.on[x.id] && !fixed) ? ' checked' : '') + (fixed ? ' disabled' : '') + '><span class="track" aria-hidden="true"></span>' +
+        '<span class="switch-l">' + esc(x.label) + '<small>' + (fixed || (x.note ? esc(x.note) + ', ' : '') + (none ? 'none in this order' : diff ? signed(diff) : 'same price')) + '</small></span></label>';
     };
     const group = (label, list) => (list.length ? '<div role="group" aria-label="' + label + '"><p class="fld-l">' + label + '</p><div class="od-switches">' + list.map(toggle).join('') + '</div></div>' : '');
     const inText = (id) => { const n = o.dish[id].name; return /[A-Z]/.test(n.slice(1)) ? n : n.toLowerCase(); };

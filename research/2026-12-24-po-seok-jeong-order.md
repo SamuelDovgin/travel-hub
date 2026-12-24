@@ -63,6 +63,8 @@ All-in is food x 1.30, to the dollar.
 | Preset | Dishes | Food | All-in | Each |
 |---|---|---|---|---|
 | The usual | platter, 2 pork belly, bulgogi; seafood pancake, soybean stew, 2 cold noodles | 294.00 | 382 | 55 |
+| Everyone full | 5 bulgogi, 4 brisket, pork belly; soybean stew, 2 cold noodles | 294.00 | 382 | 55 |
+| Everyone full, with the platter | platter, 2 bulgogi, 2 brisket, pork belly; same shared dishes | 328.00 | 426 | 61 |
 | Lower cost | 2 brisket, 2 pork belly, pork shoulder, 2 bulgogi, pork ribs; dumplings, steamed egg, soybean stew, cold noodles | 244.00 | 317 | 45 |
 | A bit of everything | brisket, tongue, pork belly, pork jowl, duck, bulgogi, marinated galbi, pork ribs; tartare, seafood pancake, steamed egg, spicy cold noodles | 290.00 | 377 | 54 |
 | Short rib splurge | platter, 2 premium galbi, marinated galbi; same shared dishes as the usual | 355.00 | 462 | 66 |
@@ -72,6 +74,11 @@ All-in is food x 1.30, to the dollar.
 Toggles on the usual order: no pork 387, no seafood 381, no spicy 382 (nothing spicy in it), more meat 469, more sides 426, one vegetarian 373,
 soft drinks 410.
 
+- **Everyone full** (added about 11:20 AM): the user asked for enough to fill everyone at the best value, on meat, without much pork. It has 10 meat
+  orders, the usual plus the 2 that "More meat" adds, and 3 shared dishes instead of 4. "More meat" on the usual gave 3 pork orders of 10 for
+  $469, and on Lower cost 5 of 10 for $380.
+- **Why the platter is not in it:** it is $159 for what counts as five orders, about $32 each, against $25 for bulgogi or thin brisket. Five of those
+  come to $125, $34 less ($44 with tax and tip). It is not a bad price: two galbi and three $25 orders come to exactly $159 as well.
 - **No pork:** pork belly becomes brisket and bulgogi, pork shoulder brisket, pork jowl fresh galbi, pork ribs bulgogi, dumplings japchae.
 - **No seafood:** the platter includes shrimp, so its cuts are ordered by the dish. Two brisket and a bulgogi stand in for the chuck flap tail and
   shrimp, and the five come to the same $159. The seafood pancake becomes a kimchi pancake, or japchae if spicy is off too.

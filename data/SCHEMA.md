@@ -222,13 +222,14 @@ Order = { place: placeId, title, sub, checked, min, max,             // min and 
           menu: [{ id, name, menu?, note?, price, course: "grill" | "side" | "finish" | "plate" | "drink",
                    meat?, has?: [string], swap?: [dishId], parts?: [dishId],
                    photo?: { src, big?, by, url } }],                // loaded from where it was published: `by` is the credit, `url` its page
-          presets: [{ id, label, tag?, why, extra?, each?: dishId, grill: [dishId], shared: [dishId] }],
-          toggles: [{ id, label, note?, avoid?, meat?, sides?, each?: dishId, instead?: dishId }],
+          presets: [{ id, label, tag?, why, extra?, perShared?, each?: dishId, grill: [dishId], shared: [dishId] }],
+          toggles: [{ id, label, note?, avoid?, meat?, sides?, each?: dishId, instead?: dishId, set?: dishId }],
           sides: [dishId], why: [string], ask: [string] }
 ```
 
 A preset's `grill` and `shared` lists are filled in order (then from the top again) until the group has enough, so one preset works for any
-number of people. A preset's own `extra` is added to the general one, and `each` gives everyone that dish instead of the first meat order.
+number of people. A preset's own `extra` is added to the general one, its `perShared` replaces it, and `each` gives everyone that dish instead of
+the first meat order. A toggle's `set` puts that dish on the grill first, in place of as many meat orders as it counts for.
 `meat` is how many meat orders a dish counts as; one that counts as several is used only as often as the list names it. A toggle with `avoid`
 drops every dish whose `has` includes that word: a set is replaced by its `parts`, anything else by the next of its `swap` dishes. `meat` and
 `sides` on a toggle add that many (the extra sides come from `order.sides`), `each` adds one per person, and `instead` gives one person that dish
