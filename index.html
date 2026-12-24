@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0d1830">
+  <title>Travel Hub</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <button type="button" class="skip" data-action="skip">Skip to content</button>
+  <div id="demo-banner" class="demo-banner" role="status" hidden></div>
+  <div id="app"></div>
+  <noscript>
+    <p class="noscript">Travel Hub needs JavaScript to render. Open this page in a normal browser window.</p>
+  </noscript>
+
+  <!-- Classic scripts only (no modules / fetch) so this works when opened straight from disk. -->
+  <script src="data/plans.js"></script>
+  <script src="data/plans-mlk.js"></script>
+  <script src="data/plans-ski.js"></script>
+  <script src="data/plans-march.js"></script>
+  <script src="data/tiers.js"></script>
+  <script src="data/reviews.js"></script>
+  <script src="data/quotes.js"></script>
+  <script src="data/research.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

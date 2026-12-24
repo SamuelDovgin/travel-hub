@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Browser tab icon: a plane heading for the sun, in the masthead's navy and orange (see css/style.css). -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#27437f"/>
+      <stop offset="1" stop-color="#0d1830"/>
+    </linearGradient>
+    <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffb27d"/>
+      <stop offset="1" stop-color="#f97b2c"/>
+    </linearGradient>
+  </defs>
+  <!-- The tile's top right corner is cut off under the sun, so no navy fringe shows around it. -->
+  <path fill="url(#sky)" d="M15 0H45L64 19V49A15 15 0 0 1 49 64H15A15 15 0 0 1 0 49V15A15 15 0 0 1 15 0Z"/>
+  <path fill="url(#sun)" d="M37 0H49A15 15 0 0 1 64 15V27A27 27 0 0 1 37 0Z"/>
+  <path fill="#fff" transform="translate(28 36) rotate(45) scale(.86) translate(-32 -33)" d="M32 5C34.9 5 36.8 9 36.8 13.6V24.2L58.2 38.2C59.3 38.9 60 40.1 60 41.4V44.6C60 45.4 59.2 46 58.4 45.7L36.8 38.6L36 49.4L43 54.6C43.6 55.1 44 55.8 44 56.6V58.4C44 59.1 43.3 59.6 42.6 59.4L32 56.4L21.4 59.4C20.7 59.6 20 59.1 20 58.4V56.6C20 55.8 20.4 55.1 21 54.6L28 49.4L27.2 38.6L5.6 45.7C4.8 46 4 45.4 4 44.6V41.4C4 40.1 4.7 38.9 5.8 38.2L27.2 24.2V13.6C27.2 9 29.1 5 32 5Z"/>
+</svg>
