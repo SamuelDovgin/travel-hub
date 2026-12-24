@@ -2,7 +2,7 @@
 
 Request: an authentic Korean BBQ restaurant for a late lunch on Thu Dec 24, 2026 (Christmas Eve), around 1:30 PM, ideally one that takes
 reservations. West or north suburbs. San Soo Gab San is included. The page data is `data/research.js`.
-Added the same evening: the party is seven, each card shows hours and booking, and each place has an estimated cost for seven.
+Changed to six people on Dec 24: see "Cost for six". Added the same evening: the party is seven, each card shows hours and booking, and each place has an estimated cost for seven.
 
 ## Method
 
@@ -68,6 +68,39 @@ made by one of the site's users, with descriptions from Google, so it does not c
 | Hwang Soh Grill | 4 to 10 PM; closed Mondays | Google "Reserve a table"; (847) 983-4988 |
 | Gopchang Story | not captured (own site: 11 AM to 10 PM Mon to Thu) | listings say yes; (224) 567-8262 |
 
+## Cost for six (what the page shows since Dec 24, about 1:30 PM)
+
+One person dropped out, so every estimate was redone from the same prices, none of them read again. The rule is the same: the set or group menu
+where there is one, otherwise seven meat orders (one each plus one) and three shared dishes. All-in is food x 1.30, rounded to $10.
+
+| Place | Food for six | Sum | All-in | Each | Basis | Changed from seven |
+|---|---|---|---|---|---|---|
+| Po Seok Jeong | 159 + 23 + 25 + 18 + 16 + 15 | 256.00 | 330 | 55 | menu | Rib & Roll platter, pork belly, bulgogi, seafood pancake, soybean stew, cold noodles |
+| Jin Soo Korean BBQ | 6 * 50.95 | 305.70 | 400 | 67 | menu | Six Jin Soo Sung Chan sets |
+| Chungkiwa | 280 * 6 / 7 | 240.00 | 310 | 52 | guess | The estimate for seven, scaled |
+| Hwang Soh Grill | 3 * 30 + 4 * 29 + 13 + 12 + 12 | 243.00 | 320 | 53 | guess | One meat fewer |
+| 336 Korean BBQ | 2 * 39.99 + 24.99 + 2 * 21.99 + 21.99 + 24.99 + 19.99 + 8.99 + 14.99 | 239.90 | 310 | 52 | menu | One pork belly fewer |
+| KBBQ | 3 * 44 + 32 + 27 + 2 * 28 + 19 + 10 + 17 | 293.00 | 380 | 63 | menu | One pork belly fewer |
+| New Seoul Korean Charcoal BBQ | 2 * 69.95 + 38.95 + 12.95 + 13.95 + 11.95 | 217.70 | 280 | 47 | menu | No separate brisket, one cold noodles |
+| Mother's Apron | 255.95 + 135.95 | 391.90 | 510 | 85 | menu | King Set (4 servings) and Queen Set (2 servings) |
+| San Soo Gab San | 6 * 48.99 | 293.94 | 380 | 63 | menu | Six Group Special A, still over its minimum of five |
+| Koreana | 3 * 63 + 17 + 13 + 14 | 233.00 | 300 | 50 | reported | No extra galbi |
+| Gangnam Korean BBQ | 140 + 70 | 210.00 | 270 | 45 | menu | Taste of Seoul for 4 and for 2 |
+| Gopchang Story | 2 * 98.95 | 197.90 | 260 | 43 | menu | Two Chang Sets (3 people each) |
+| 92 Town Korean BBQ | 80.99 + 83.99 + 80.99 + 19.99 | 265.96 | 350 | 58 | menu | Combos A, B and C (each serves 2), seafood pancake |
+| Mr. Kimchi | 6 * 23.99 | 143.94 | 190 | 32 | menu | Weekday lunch |
+| KOW | 6 * 35 | 210.00 | 270 | 45 | reported |  |
+| Seocho Garden | 6 * 40 | 240.00 | 310 | 52 | reported |  |
+| Iron Age | 6 * 28 | 168.00 | 220 | 37 | reported | Weekday lunch |
+
+- **Other ways to order, all-in for six:** Po Seok Jeong lunch specials 6 x $25.99, about $200. Mother's Apron by the dish with one pork belly
+  fewer, $308.90, about $400. Mr. Kimchi at the regular $31.95, about $250. Iron Age at the $35 dinner price, about $270.
+- **Side by side as sets:** Po Seok Jeong's platter, one pork belly and one bulgogi, 256.00 or 333 all-in. New Seoul's two combination platters
+  and one galbi, 217.70 or 283 all-in. Both with a pancake, a stew and one cold noodles. Sets only: two platters 367.00 or 477, three at New
+  Seoul 248.70 or 323.
+- **Side by side by the dish:** two brisket, two pork belly, two galbi and one pork ribs, with the same shared dishes. Po Seok Jeong 254.00 or
+  330 all-in, New Seoul 264.50 or 344.
+
 ## Cost for seven (estimates, not quotes)
 
 - **Order:** the set or group menu where there is one. Otherwise eight meat orders (one each plus one) and three shared dishes. Restaurants' own
@@ -123,7 +156,7 @@ Corrected in this pass:
 
 ## Side by side: Po Seok Jeong and New Seoul
 
-Shown on the page as "Lunch for seven, side by side", ordered as sets or by the dish. Names and prices are as printed on each menu, read the
+Priced here for seven; the page now shows six, with the totals under "Cost for six". Ordered as sets or by the dish. Names and prices are as printed on each menu, read the
 evening of Dec 23. "Ordered" is the suggested amount; 0 is an add-on. All-in is food x 1.30, to the dollar.
 
 ### As sets

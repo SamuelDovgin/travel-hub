@@ -181,7 +181,7 @@ Leave the file out and the tab disappears.
 research = { topics: [{
   id, label, title, ask, facts: [string], checked: "YYYY-MM-DD",
   slot,                                             // "Thursday at 1:30 PM": the time the bets, hours and drive are for
-  booked?,                                          // "Table for 7 at 1:45 PM": hides the notes about unconfirmed hours and calling first
+  booked?,                                          // "Booked for 1:45 PM": hides the notes about unconfirmed hours and calling first
   bets: [{ place: placeId, label, why }],           // cards at the top, in order
   tierText: { S, A, B, C },                         // what each letter means, shown above its places
   drive: { origin, benchmark: placeId, maxExtra (minutes), note },

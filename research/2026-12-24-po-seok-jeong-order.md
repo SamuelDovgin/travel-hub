@@ -6,7 +6,9 @@ Read between about 10:20 and 11:00 AM on Thu Dec 24, 2026. Nothing was ordered.
 
 ## Today
 
-- **Booked:** the group reserved a table for seven at 1:45 PM themselves. The page shows that and no longer lists best bets, call-first questions or
+- **Six people, not seven** (said about 1:27 PM). The page now starts from six. The table was booked for seven, and nobody here has told the
+  restaurant.
+- **Booked:** the group reserved a table for 1:45 PM themselves. The page shows that and no longer lists best bets, call-first questions or
   which holiday hours were unconfirmed. Those are still in `2026-12-23-korean-bbq.md`.
 - **Hours:** Google says "Opens 11 AM" and "Christmas Eve might affect these hours". The restaurant's site lists 11:00 AM to 10:00 PM, closed
   Tuesdays, with no holiday notice.
@@ -17,8 +19,8 @@ Read between about 10:20 and 11:00 AM on Thu Dec 24, 2026. Nothing was ordered.
 
 ## How much a group normally orders
 
-The page's rule: **one meat order each plus one for the table, and one shared dish for every two people.** For seven that is 8 and 4, which is
-the order already priced on Dec 23.
+The page's rule: **one meat order each plus one for the table, and one shared dish for every two people.** For six that is 7 and 3. For seven it
+was 8 and 4, the order priced on Dec 23.
 
 - Matador Network: order one serving of meat per person, and more if you need it.
 - Best of Korea: one marinated galbi serving each for the first round; japchae, dumplings and pajeon to share; finish with a stew and rice, or
@@ -56,7 +58,24 @@ page, the LA galbi lunch on the home page). It has none of its bulgogi or drinks
 Institute of Korean Language, CC BY-SA 2.0 KR), 2 cans of Coca-Cola Zero Sugar (Solomon203, CC BY-SA 4.0), Glass of beer (dana robinson, CC BY-SA
 2.0; not Terra) and Bottle soju (gteddy, CC0). The menu's bibimbap photo is the beef version.
 
-## Presets for seven, no toggles
+## Presets for six, no toggles
+
+All-in is food x 1.30, to the dollar. Same menu prices as below, not read again.
+
+| Preset | Dishes | Food | All-in | Each |
+|---|---|---|---|---|
+| The usual | platter, pork belly, bulgogi; seafood pancake, soybean stew, cold noodles | 256.00 | 333 | 56 |
+| Everyone full | 4 bulgogi, 4 brisket, pork belly; soybean stew, cold noodles | 254.00 | 330 | 55 |
+| Everyone full, with the platter | platter, 2 bulgogi, 2 brisket; same shared dishes | 290.00 | 377 | 63 |
+| Lower cost | 2 brisket, 2 pork belly, pork shoulder, 2 bulgogi; dumplings, soybean stew, cold noodles | 210.00 | 273 | 46 |
+| A bit of everything | brisket, tongue, pork belly, pork jowl, duck, bulgogi, marinated galbi; tartare, seafood pancake, steamed egg | 249.00 | 324 | 54 |
+| Short rib splurge | platter, premium galbi, marinated galbi; seafood pancake, soybean stew, cold noodles | 295.00 | 384 | 64 |
+| Big appetites | 2 platters; seafood pancake, soybean stew, cold noodles | 367.00 | 477 | 80 |
+| Lunch specials | 6 lunch specials, if sold today | 155.94 | 203 | 34 |
+
+Two platters count as 10 meat orders, so Big appetites is three more than the usual at six and two more at seven.
+
+## Presets for seven, no toggles (before the change to six)
 
 All-in is food x 1.30, to the dollar.
 
