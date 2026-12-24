@@ -10,7 +10,7 @@ window.TRAVEL_HUB.research = (() => {
   // the side-by-side: these are ordered the same way whether you pick sets or dishes
   const PANCAKE = { name: 'Seafood pancake', sub: 'haemul pajeon', qty: 1, prices: [18, 12.95] };
   const STEW = { name: 'Soybean stew', sub: 'doenjang jjigae', qty: 1, prices: [16, 13.95] };
-  const COLD_NOODLES = { name: 'Cold noodles', sub: 'mul naengmyeon', qty: 2, prices: [15, 11.95] };
+  const COLD_NOODLES = { name: 'Cold noodles', sub: 'mul naengmyeon', qty: 1, prices: [15, 11.95] };
   const ADD_ONS = [
     { name: 'Dumplings', sub: 'mild eaters', qty: 0, prices: [10, 10.95] },
     { name: 'Beef bibimbap', sub: 'skipping the grill', qty: 0, prices: [16, 12.95] },
@@ -137,7 +137,7 @@ window.TRAVEL_HUB.research = (() => {
         grill: ['galbi', 'brisket', 'pork-belly', 'tongue', 'bulgogi', 'duck', 'pork-jowl', 'pork-ribs', 'fresh-galbi', 'pork-shoulder', 'top-galbi'], shared: ['tartare', 'seafood-pancake', 'steamed-egg', 'spicy-noodles', 'soybean-stew'] },
       { id: 'galbi', label: 'Short rib splurge', why: 'Mostly galbi, including their top cut at $45 an order.',
         grill: ['top-galbi', 'platter', 'galbi', 'top-galbi', 'fresh-galbi', 'galbi'], shared: PSJ_SHARED },
-      { id: 'big', label: 'Big appetites', why: 'Two more meat orders than normal, for a hungry table.', extra: 2,
+      { id: 'big', label: 'Big appetites', why: 'Two or three more meat orders than normal, for a hungry table.', extra: 2,
         grill: ['platter', 'platter', 'pork-belly', 'bulgogi', 'pork-ribs'], shared: PSJ_SHARED },
       { id: 'lunch', label: 'Lunch specials', tag: 'Ask first', why: 'A plate each: LA galbi with bibimbap, cold noodles, tofu stew or hangover soup. Sold on weekdays from 11:30 to 3, but not on holidays, so ask whether today counts.', extra: -1,
         each: 'lunch', grill: ['brisket', 'bulgogi'], shared: [] }
@@ -164,7 +164,7 @@ window.TRAVEL_HUB.research = (() => {
       'How much meat comes on the Rib & Roll platter? The menu gives no weights, and you can always add more later.',
       'Is the $25.99 lunch special on today?',
       'Does a steamed egg come free with the meat? Two Google reviews mention one.',
-      'Do you add a tip for a group of seven? These totals already include about 20%.'
+      'Do you add a tip for a group of six? These totals already include about 20%.'
     ]
   };
 
@@ -173,19 +173,19 @@ window.TRAVEL_HUB.research = (() => {
     label: 'Korean BBQ',
     title: 'Authentic Korean BBQ',
     ask: 'A late lunch in the north or west suburbs, ranked by what reviewers and food writers say about the food and how authentic it is.',
-    facts: ['Booked: Po Seok Jeong', 'Thu Dec 24, 1:45 PM', 'Table for 7'],
+    facts: ['Booked: Po Seok Jeong', 'Thu Dec 24, 1:45 PM', '6 people'],
     checked: '2026-12-23',
     slot: 'Thursday at 1:30 PM',
-    booked: 'Table for 7 at 1:45 PM',
+    booked: 'Booked for 1:45 PM',
     party: {
-      size: 7, addOn: 0.3,
-      note: 'Costs are estimates for seven adults: a set menu where there is one, otherwise about eight meat orders and three shared dishes. They add 30%, for roughly 10% tax and a 20% tip, and leave out drinks.'
+      size: 6, addOn: 0.3,
+      note: 'Costs are estimates for six adults: a set menu where there is one, otherwise about seven meat orders and three shared dishes. They add 30%, for roughly 10% tax and a 20% tip, and leave out drinks.'
     },
 
     order: order,
 
     sideBySide: {
-      title: 'Lunch for seven, side by side',
+      title: 'Lunch for six, side by side',
       places: ['po-seok-jeong', 'new-seoul'],
       names: ['Po Seok Jeong', 'New Seoul'],
       sub: 'Priced from both menus with 30% added for tax and tip. Change any amount and both totals update; bold marks the lower price. The cards below use the set order, rounded to $10.',
@@ -202,21 +202,21 @@ window.TRAVEL_HUB.research = (() => {
               { name: 'Combination platter', sub: 'New Seoul', qty: 2, prices: [null, 69.95], grill: 3 }
             ] },
             { label: 'Add at Po Seok Jeong', items: [
-              { name: 'Pork belly', sub: 'samgyeopsal', qty: 2, prices: [23, null], grill: 1 },
+              { name: 'Pork belly', sub: 'samgyeopsal', qty: 1, prices: [23, null], grill: 1 },
               { name: 'Bulgogi', sub: 'marinated beef', qty: 1, prices: [25, null], grill: 1 }
             ] },
             { label: 'Add at New Seoul', items: [
               { name: 'Galbi', sub: 'beef short ribs', qty: 1, prices: [null, 38.95], grill: 1 },
-              { name: 'Beef brisket', sub: 'chadolbaegi', qty: 1, prices: [null, 28.95], grill: 1 }
+              { name: 'Beef brisket', sub: 'chadolbaegi', qty: 0, prices: [null, 28.95], grill: 1 }
             ] },
             { label: 'Same at both', items: [PANCAKE, STEW, COLD_NOODLES] },
             { label: 'Likely add-ons', items: ADD_ONS }
           ],
           why: [
-            'The extra meat evens out the sets. Both tables get galbi, brisket, bulgogi and pork belly, with eight orders to grill at each.',
+            'The extra meat evens out the sets. Both tables get galbi, bulgogi and pork belly, with seven orders to grill at each.',
             'New Seoul’s set is the bargain. Its rib fingers and pork belly cost $58.90 on their own, so the bulgogi adds about $11 if the portions match.',
-            'Po Seok Jeong’s set has pricier cuts and shrimp. With the extra meat it comes to $382, the same as ordering by the dish.',
-            'Sets only, with the same shared dishes: two at Po Seok Jeong are about $497, and three at New Seoul about $339.',
+            'Po Seok Jeong’s set has pricier cuts and shrimp. With the extra meat it comes to $333, about the same as ordering by the dish.',
+            'Sets only, with the same shared dishes: two at Po Seok Jeong are about $477, and three at New Seoul about $323.',
             'Order the sets first. Once you see how big they are, decide on the extra meat.'
           ]
         },
@@ -230,16 +230,16 @@ window.TRAVEL_HUB.research = (() => {
             ] },
             { label: 'Grill next: marinated', items: [
               { name: 'Galbi', sub: 'beef short ribs', qty: 2, prices: [42, 38.95], grill: 1 },
-              { name: 'Pork ribs', sub: 'dwaeji galbi', qty: 2, prices: [25, 31.95], grill: 1 }
+              { name: 'Pork ribs', sub: 'dwaeji galbi', qty: 1, prices: [25, 31.95], grill: 1 }
             ] },
             { label: 'To finish', items: [STEW, COLD_NOODLES] },
             { label: 'Likely add-ons', items: ADD_ONS.concat({ name: 'Fresh galbi', sub: 'splurge', qty: 0, prices: [42, 39.95], grill: 1 }) }
           ],
           why: [
             'Both sell every dish here on its own, so no platters of unknown size are involved. Neither menu gives portion sizes.',
-            'Po Seok Jeong charges less for brisket and pork, and New Seoul less for galbi and most shared dishes, so the suggested order comes out $19 apart.',
+            'Po Seok Jeong charges less for brisket and pork, and New Seoul less for galbi and most shared dishes, so the suggested order comes out $14 apart.',
             'New Seoul grills over oak charcoal and Po Seok Jeong on gas. New Seoul’s pork ribs also have chili paste in the marinade.',
-            'Grill the unmarinated cuts first, because the sugar in the marinades burns. With two of each cut, two grills would get one each.'
+            'Grill the unmarinated cuts first, because the sugar in the marinades burns.'
           ]
         }
       ]
@@ -262,11 +262,11 @@ window.TRAVEL_HUB.research = (() => {
         gripes: 'Not cheap. One reviewer found the room hot and another flagged cleanliness.',
         links: [YELP('po-seok-jeong-park-ridge'), ['The Party Cut review', 'https://thepartycut.substack.com/p/hey-baby-we-like-it-raw']],
         open: { status: 'yes', label: 'Booked for 1:45 PM', hours: '11 AM to 10 PM', confirmed: false },
-        booking: 'Booked for seven at 1:45 PM.',
+        booking: 'Booked for 1:45 PM.',
         cost: {
-          food: 294, from: 'menu', url: 'https://www.poseokjeongchicago.com/menu',
-          how: 'The $159 Rib & Roll platter, two pork belly, bulgogi, a pancake, soybean stew and two cold noodles.',
-          alt: 'Seven $25.99 weekday lunch specials would be about $240, but its site says they exclude holidays.'
+          food: 256, from: 'menu', url: 'https://www.poseokjeongchicago.com/menu',
+          how: 'The $159 Rib & Roll platter, pork belly, bulgogi, a pancake, soybean stew and cold noodles.',
+          alt: 'Six $25.99 weekday lunch specials would be about $200, but its site says they exclude holidays.'
         }
       },
       {
@@ -280,8 +280,8 @@ window.TRAVEL_HUB.research = (() => {
         open: { status: 'yes', label: 'Open until 2:30', hours: '11:30 AM to 2:30 PM, then 4:30 to 9:30 PM', confirmed: true },
         booking: 'Takes reservations by phone.',
         cost: {
-          food: 356.65, from: 'menu', url: 'https://jinsookoreanbbq.com/',
-          how: 'Seven Jin Soo Sung Chan sets at $50.95, which one reviewer had at lunch.'
+          food: 305.7, from: 'menu', url: 'https://jinsookoreanbbq.com/',
+          how: 'Six Jin Soo Sung Chan sets at $50.95, which one reviewer had at lunch.'
         }
       },
       {
@@ -295,7 +295,7 @@ window.TRAVEL_HUB.research = (() => {
         open: { status: 'tight', label: 'Lunch ends at 2', hours: '11:30 AM to 2 PM, then 5 to 10 PM', confirmed: false },
         booking: 'Call. A reviewer advises booking ahead.',
         cost: {
-          food: 280, from: 'guess', url: 'https://chungkiwa-restaurant.com/menu/',
+          food: 240, from: 'guess', url: 'https://chungkiwa-restaurant.com/menu/',
           how: 'No barbecue prices posted. Its cold noodles cost about the same as New Seoul’s, so this borrows New Seoul’s estimate. Diners report $20 to $60 each.'
         }
       },
@@ -310,8 +310,8 @@ window.TRAVEL_HUB.research = (() => {
         open: { status: 'no', label: 'Opens at 4 PM', hours: '4 to 10 PM', confirmed: false },
         booking: 'Google shows a “Reserve a table” button.',
         cost: {
-          food: 272, from: 'guess', url: 'https://places.singleplatform.com/hwang-soh-korean-grill/menu',
-          how: 'Eight meats at about $30 and three sides, from an undated listing. It has no gopchang prices, so those are assumed to match Gopchang Story’s.'
+          food: 243, from: 'guess', url: 'https://places.singleplatform.com/hwang-soh-korean-grill/menu',
+          how: 'Seven meats at about $30 and three sides, from an undated listing. It has no gopchang prices, so those are assumed to match Gopchang Story’s.'
         }
       },
       {
@@ -325,8 +325,8 @@ window.TRAVEL_HUB.research = (() => {
         open: { status: 'no', label: 'Opens at 4 PM', hours: '4 to 10:30 PM (weekends from 11:30 AM)', confirmed: false },
         booking: 'Its site asks for 24 hours’ notice, or a phone call for the same day.',
         cost: {
-          food: 261.89, from: 'menu', url: 'https://drive.google.com/file/d/1jFjn2iq8nLz2CwI2W1tQiuTl7rp1P0hO/view',
-          how: 'Eight half-pound meats (two marinated galbi, a brisket and five cuts of Berkshire pork), a pancake, corn cheese and a tofu stew.'
+          food: 239.9, from: 'menu', url: 'https://drive.google.com/file/d/1jFjn2iq8nLz2CwI2W1tQiuTl7rp1P0hO/view',
+          how: 'Seven half-pound meats (two marinated galbi, a brisket and four cuts of Berkshire pork), a pancake, corn cheese and a tofu stew.'
         }
       },
       {
@@ -340,8 +340,8 @@ window.TRAVEL_HUB.research = (() => {
         open: { status: 'tight', label: 'Lunch ends at 2', hours: '11:30 AM to 2 PM, then 4 to 10 PM', confirmed: false },
         booking: 'Call to ask.',
         cost: {
-          food: 321, from: 'menu', url: 'https://www.bestkbbq.com/order',
-          how: 'Three marinated galbi, brisket, bulgogi, three pork belly, a pancake, steamed egg and kimchi stew, at its online-order prices.'
+          food: 293, from: 'menu', url: 'https://www.bestkbbq.com/order',
+          how: 'Three marinated galbi, brisket, bulgogi, two pork belly, a pancake, steamed egg and kimchi stew, at its online-order prices.'
         }
       },
       {
@@ -355,8 +355,8 @@ window.TRAVEL_HUB.research = (() => {
         open: { status: 'tight', label: 'BBQ may start at 3', hours: '11 AM to 10 PM', confirmed: false },
         booking: 'Yelp says it takes reservations.',
         cost: {
-          food: 258.6, from: 'menu', url: 'https://www.newseoulcharcoalbbq.com/menu',
-          how: 'Two combination platters ($69.95 each), marinated kalbi, brisket, a pancake, soybean stew and two cold noodles.',
+          food: 217.7, from: 'menu', url: 'https://www.newseoulcharcoalbbq.com/menu',
+          how: 'Two combination platters ($69.95 each), marinated kalbi, a pancake, soybean stew and cold noodles.',
           alt: 'These are dinner-menu prices, posted for after 3 PM on weekdays.'
         }
       },
@@ -371,9 +371,9 @@ window.TRAVEL_HUB.research = (() => {
         open: { status: 'yes', label: 'Open until 2:30', hours: '11:30 AM to 2:30 PM, then 5 to 9:30 PM', confirmed: false },
         booking: 'Takes reservations on OpenTable.', bookUrl: TABLE('mothers-apron-korean-cuisine-deer-park'),
         cost: {
-          food: 421.90, from: 'menu', url: 'https://www.mothersapronbbq.com/menu',
-          how: 'The King Set for four ($255.95), the Queen Set for two ($135.95) and a pork belly.',
-          alt: 'Ordering by the dish is nearer $440, and lunch plates are $23 to $28 each.'
+          food: 391.9, from: 'menu', url: 'https://www.mothersapronbbq.com/menu',
+          how: 'The King Set for four ($255.95) and the Queen Set for two ($135.95).',
+          alt: 'Ordering by the dish is nearer $400, and lunch plates are $23 to $28 each.'
         }
       },
       {
@@ -387,8 +387,8 @@ window.TRAVEL_HUB.research = (() => {
         open: { status: 'yes', label: 'Open at 1:30', hours: '11 AM to 10 PM', confirmed: false },
         booking: 'Takes reservations on OpenTable.', bookUrl: TABLE('san-soo-gab-san-chicago'),
         cost: {
-          food: 342.93, from: 'menu', url: 'https://ssgsbbq.com/',
-          how: 'Seven Group Specials at $48.99, for parties of five or more: your choice of meats plus pancake, dumplings, japchae and bean paste soup.'
+          food: 293.94, from: 'menu', url: 'https://ssgsbbq.com/',
+          how: 'Six Group Specials at $48.99, for parties of five or more: your choice of meats plus pancake, dumplings, japchae and bean paste soup.'
         }
       },
       {
@@ -402,8 +402,8 @@ window.TRAVEL_HUB.research = (() => {
         open: { status: 'no', label: 'Opens at 4 PM', hours: '4 to 9:30 PM', confirmed: true },
         booking: 'Takes reservations. Call.',
         cost: {
-          food: 275, from: 'reported', url: 'https://koreana-restaurant.res-menu.net/menu',
-          how: 'Three BBQ Combos ($63 each), a marinated galbi, a pancake and two cold noodles, from the community-run menu page Google links to.'
+          food: 233, from: 'reported', url: 'https://koreana-restaurant.res-menu.net/menu',
+          how: 'Three BBQ Combos ($63 each), a pancake and two cold noodles, from the community-run menu page Google links to.'
         }
       },
       {
@@ -417,8 +417,8 @@ window.TRAVEL_HUB.research = (() => {
         open: { status: 'no', label: 'Opens at 4 PM', hours: '4 to 11 PM', confirmed: false },
         booking: 'Call to ask.',
         cost: {
-          food: 255, from: 'menu', url: 'https://www.gangnamkbbqschaumburg.com/menu',
-          how: 'Taste of Seoul for four ($140) and for two ($70), plus a galbi ($45).'
+          food: 210, from: 'menu', url: 'https://www.gangnamkbbqschaumburg.com/menu',
+          how: 'Taste of Seoul for four ($140) and for two ($70).'
         }
       },
       {
@@ -432,8 +432,8 @@ window.TRAVEL_HUB.research = (() => {
         open: { status: 'unknown', label: 'Hours not found', hours: 'Its site says 11 AM to 10 PM on Thursdays', confirmed: false },
         booking: 'Listings say yes. Call.',
         cost: {
-          food: 219.90, from: 'menu', url: 'https://www.gopchangchicago.com/menus',
-          how: 'The set for three ($98.95) and the set for four ($120.95), both built around beef intestines.'
+          food: 197.9, from: 'menu', url: 'https://www.gopchangchicago.com/menus',
+          how: 'Two sets for three ($98.95 each), built around beef intestines.'
         }
       },
       {
@@ -447,8 +447,8 @@ window.TRAVEL_HUB.research = (() => {
         open: { status: 'yes', label: 'Open at 1:30', hours: '11:30 AM to 10 PM', confirmed: false },
         booking: 'Call to ask.',
         cost: {
-          food: 296.95, from: 'menu', url: 'https://www.toasttab.com/local/order/92town',
-          how: 'One of each combo for two ($81 to $84), a pork belly and a seafood pancake.'
+          food: 265.96, from: 'menu', url: 'https://www.toasttab.com/local/order/92town',
+          how: 'One of each combo for two ($81 to $84) and a seafood pancake.'
         }
       },
       {
@@ -462,9 +462,9 @@ window.TRAVEL_HUB.research = (() => {
         open: { status: 'yes', label: 'Open until 3', hours: 'Noon to 3 PM, then 5 to 11:30 PM', confirmed: true },
         booking: 'Call to ask.',
         cost: {
-          food: 167.93, from: 'menu', url: 'https://www.kimchibbq.com/',
-          how: 'Seven weekday lunches at $23.99, noon to 3 PM. An 18% tip is added automatically.',
-          alt: 'At the regular $31.95 it would be about $290.'
+          food: 143.94, from: 'menu', url: 'https://www.kimchibbq.com/',
+          how: 'Six weekday lunches at $23.99, noon to 3 PM. An 18% tip is added automatically.',
+          alt: 'At the regular $31.95 it would be about $250.'
         }
       },
       {
@@ -477,8 +477,8 @@ window.TRAVEL_HUB.research = (() => {
         open: { status: 'yes', label: 'Open at 1:30', hours: '11 AM to 9 PM', confirmed: true },
         booking: 'Google shows a “Reserve a table” button.',
         cost: {
-          food: 245, from: 'reported', url: 'https://www.atly.com/location/KOW',
-          how: 'Seven at about $35, which reviewers paid at dinner. One listing says $33, and no lunch price turned up.'
+          food: 210, from: 'reported', url: 'https://www.atly.com/location/KOW',
+          how: 'Six at about $35, which reviewers paid at dinner. One listing says $33, and no lunch price turned up.'
         }
       },
       {
@@ -492,8 +492,8 @@ window.TRAVEL_HUB.research = (() => {
         open: { status: 'yes', label: 'Open at 1:30', hours: '11:30 AM to 7 PM', confirmed: true },
         booking: 'Call to ask.',
         cost: {
-          food: 280, from: 'reported', url: 'https://www.atly.com/location/SeochoGarden',
-          how: 'Seven at about $40, from a listing that also mentions an automatic 18% tip.'
+          food: 240, from: 'reported', url: 'https://www.atly.com/location/SeochoGarden',
+          how: 'Six at about $40, from a listing that also mentions an automatic 18% tip.'
         }
       },
       {
@@ -507,9 +507,9 @@ window.TRAVEL_HUB.research = (() => {
         open: { status: 'yes', label: 'Open at 1:30', hours: '11 AM to midnight', confirmed: false },
         booking: 'Waitlist only.',
         cost: {
-          food: 196, from: 'reported', url: 'https://www.yelp.com/questions/iron-age-korean-steakhouse-is-there-a-lunch-price-or-is-it-all-the-same/0uQHeGihZi_VSy4ewqn0yA',
-          how: 'Seven weekday lunches at $28, served until 2:30, from the owner’s year-old answer on Yelp.',
-          alt: 'At the $35 dinner price it would be about $320.'
+          food: 168, from: 'reported', url: 'https://www.yelp.com/questions/iron-age-korean-steakhouse-is-there-a-lunch-price-or-is-it-all-the-same/0uQHeGihZi_VSy4ewqn0yA',
+          how: 'Six weekday lunches at $28, served until 2:30, from the owner’s year-old answer on Yelp.',
+          alt: 'At the $35 dinner price it would be about $270.'
         }
       }
     ],
