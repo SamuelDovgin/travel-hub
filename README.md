@@ -59,9 +59,9 @@ as fake, and it never mixes with the real numbers. Without the flag you see the 
   one part (`TRIP $543 pp  −$15`).
 - **Research** (the tab at the top, `#/research`): side questions that are not trips. The first is authentic Korean BBQ. It opens with
   **What to order** at the restaurant that was picked: seven preset orders, toggles (no pork, no spicy, no seafood, the platter, more
-  meat, more sides, one vegetarian, soft drinks), the number of people, and a credited photo with + and − on every dish. The normal amount
-  is one meat order each plus one, and one shared dish for every two people; every price follows the switches, and **Copy order** gives
-  plain text with the Korean names. The menu and the reasoning are in `research/2026-12-24-po-seok-jeong-order.md`. Below it are the best
+  meat, more sides, one vegetarian, soft drinks), the number of people, and a credited photo with + and − on every dish. Amounts
+  scale from what the group really ate there (six people, five meat orders, four shared dishes); every price follows the switches, and
+  **Copy order** gives plain text with the Korean names. The menu and the reasoning are in `research/2026-12-24-po-seok-jeong-order.md`. Below it are the best
   bets for one day and time (left out once a table is booked), then the two finalists side by side, ordered as sets or by the dish (change
   an amount and both totals follow), then an S to C tier list. Each card has a review summary and links, plus a strip with hours, booking and an estimated cost for the party (food plus 30% for tax and tip, to the nearest $10, with where the prices came from). The tiers are a judgment call from reviews and food writers,
   with the bar for each letter shown on the page; opening hours and cost never affect them. The captures are in

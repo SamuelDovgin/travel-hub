@@ -2,7 +2,45 @@
 
 Request: several ways to order for the lunch chosen from `2026-12-23-korean-bbq.md`, with presets for what a group normally orders and toggles
 such as no pork or more sides. Shown on the Research tab as "What to order at Po Seok Jeong". The data is `order` in `data/research.js`.
-Read between about 10:20 and 11:00 AM on Thu Dec 24, 2026. Nothing was ordered.
+Read between about 10:20 and 11:00 AM on Thu Dec 24, 2026, before the group went.
+
+## What six people ate (said that evening)
+
+One Rib & Roll platter, one kimchi pancake, one truffle corn cheese, one cold noodles and one spicy cold noodles, plus a steamed egg the
+restaurant gave them. That was enough for six, and less than they expected. They counted about 10 shrimp; the menu says 8.
+
+- **Amounts:** 5 meat orders (the platter) and 4 shared dishes for 6 people, or 0.83 and 0.67 each. The free egg is on top.
+- **Cost:** 159 + 17 + 15 + 15 + 16 = 222.00, about 289 with 30% for tax and tip, 48 each. From menu prices, for one of each dish and no drinks.
+  The real bill was not given.
+- **The planner now scales from this** (`basis` in `data/research.js`): meat orders = people x 5/6, shared dishes = people x 4/6, both rounded.
+  It is one late lunch, so other group sizes, dinners and hungrier groups are guesses.
+
+| People | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|---|---|---|---|---|---|---|---|
+| Meat orders | 3 | 4 | 5 | 6 | 7 | 8 | 8 |
+| Shared dishes | 3 | 3 | 4 | 5 | 5 | 6 | 7 |
+
+### Presets for six since then, no toggles
+
+All-in is food x 1.30, to the dollar. Same menu prices as below, not read again.
+
+| Preset | Dishes | Food | All-in | Each |
+|---|---|---|---|---|
+| The usual | platter; kimchi pancake, truffle corn cheese, cold noodles, spicy cold noodles | 222.00 | 289 | 48 |
+| Everyone full | 3 bulgogi, 2 brisket, pork belly; seafood pancake, soybean stew, 2 cold noodles | 212.00 | 276 | 46 |
+| Everyone full, with the platter | platter, bulgogi; seafood pancake, soybean stew, 2 cold noodles | 248.00 | 322 | 54 |
+| Lower cost | 2 brisket, pork belly, bulgogi, pork shoulder; dumplings, soybean stew, 2 cold noodles | 177.00 | 230 | 38 |
+| A bit of everything | marinated galbi, brisket, pork belly, tongue, bulgogi; tartare, seafood pancake, spicy cold noodles, soybean stew | 215.00 | 280 | 47 |
+| Short rib splurge | platter, premium galbi; seafood pancake, soybean stew, 2 cold noodles | 268.00 | 348 | 58 |
+| Big appetites | platter, bulgogi, pork belly; seafood pancake, soybean stew, 2 cold noodles | 271.00 | 352 | 59 |
+| Lunch specials | 6 lunch specials, on days they are sold | 155.94 | 203 | 34 |
+
+- **The usual** is the meal they had. **Everyone full** has one meat order more than they needed and **Big appetites** two or three more.
+- **No paid steamed egg** in any preset, because it came free. "More sides" adds it last.
+- **A platter counts as 5,** so it is left out where that is over one more than the group needs: the usual for four people has three single
+  orders. The platter switch still adds it at any size.
+- **Not changed:** the side-by-side with New Seoul and the cost estimates on the restaurant cards. They keep the amounts from before lunch, so the
+  restaurants stay comparable, and the page says so.
 
 ## Today
 
@@ -17,10 +55,10 @@ Read between about 10:20 and 11:00 AM on Thu Dec 24, 2026. Nothing was ordered.
   spicy), soft tofu stew, or beef and cabbage hangover soup. Dine-in only, per the owner's Google post of Jul 22, 2026.
 - **Groups:** the site asks groups to call (224) 580-2910.
 
-## How much a group normally orders
+## How much a group normally orders (used before lunch)
 
-The page's rule: **one meat order each plus one for the table, and one shared dish for every two people.** For six that is 7 and 3. For seven it
-was 8 and 4, the order priced on Dec 23.
+The first rule: **one meat order each plus one for the table, and one shared dish for every two people.** For six that was 7 and 3, and for seven
+8 and 4, the order priced on Dec 23. It was too much meat; see above.
 
 - Matador Network: order one serving of meat per person, and more if you need it.
 - Best of Korea: one marinated galbi serving each for the first round; japchae, dumplings and pajeon to share; finish with a stew and rice, or
@@ -58,9 +96,9 @@ page, the LA galbi lunch on the home page). It has none of its bulgogi or drinks
 Institute of Korean Language, CC BY-SA 2.0 KR), 2 cans of Coca-Cola Zero Sugar (Solomon203, CC BY-SA 4.0), Glass of beer (dana robinson, CC BY-SA
 2.0; not Terra) and Bottle soju (gteddy, CC0). The menu's bibimbap photo is the beef version.
 
-## Presets for six, no toggles
+## Presets for six before lunch, no toggles
 
-All-in is food x 1.30, to the dollar. Same menu prices as below, not read again.
+All-in is food x 1.30, to the dollar.
 
 | Preset | Dishes | Food | All-in | Each |
 |---|---|---|---|---|

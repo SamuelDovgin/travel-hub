@@ -360,13 +360,15 @@
     const known = (ids) => strings(ids).filter((id) => dish[id]);
     menu.forEach((d) => { d.swap = known(d.swap); d.parts = known(d.parts); });
     const presets = arr(o.presets).map((p) => ({
-      id: str(p && p.id), label: str(p && p.label), tag: str(p && p.tag), why: str(p && p.why), extra: Math.round(num(p && p.extra) || 0), perShared: count(p && p.perShared),
+      id: str(p && p.id), label: str(p && p.label), tag: str(p && p.tag), why: str(p && p.why), extra: Math.round(num(p && p.extra) || 0),
       each: known([p && p.each])[0] || '', grill: known(p && p.grill), shared: known(p && p.shared)
     })).filter((p) => p.id && p.label && (p.each || p.grill.length));
     if (!presets.length) return null;
+    const b = o.basis && typeof o.basis === 'object' ? o.basis : {};
+    const basis = num(b.people) > 0 && num(b.meat) > 0 ? { people: num(b.people), meat: num(b.meat), shared: num(b.shared) || 0, note: str(b.note) } : { people: 2, meat: 2, shared: 1, note: '' };
     return {
       place: place, title: str(o.title) || 'What to order', sub: str(o.sub), checked: isoOrNull(o.checked), min: count(o.min) || 1, max: count(o.max) || 12,
-      extra: count(o.extra), perShared: count(o.perShared) || 2, menu: menu, dish: dish, presets: presets, sides: known(o.sides), why: strings(o.why), ask: strings(o.ask),
+      basis: basis, menu: menu, dish: dish, presets: presets, sides: known(o.sides), why: strings(o.why), ask: strings(o.ask),
       toggles: arr(o.toggles).map((x) => ({
         id: str(x && x.id), label: str(x && x.label), note: str(x && x.note), avoid: str(x && x.avoid), meat: count(x && x.meat), sides: count(x && x.sides),
         each: known([x && x.each])[0] || '', instead: known([x && x.instead])[0] || '', set: known([x && x.set])[0] || ''
@@ -1891,8 +1893,9 @@
 
   /* What to order at one place. A preset, the toggles and the head count make the order; `tweak` holds the amounts changed by hand. */
   const orderState = (t) => state.order[t.id] || (state.order[t.id] = { preset: t.order.presets[0].id, people: t.party.size, on: {}, tweak: {}, more: false, copied: '' });
-  /* Meat: one order each plus `extra`. Shared dishes: one for every `perShared` people. A dish that a toggle rules out is replaced by its
-     `parts` (a set) or by the next of its `swap` dishes. A toggle's `set` goes on the grill first, unless the preset already has it. */
+  /* Amounts scale from a real meal: `basis` is how many meat orders and shared dishes filled how many people. A dish that a toggle rules out is
+     replaced by its `parts` (a set) or by the next of its `swap` dishes. A toggle's `set` goes on the grill first, unless the preset gets to it anyway. */
+  const enoughFor = (o, what, people) => Math.round((people * o.basis[what]) / o.basis.people);
   function planOrder(t, preset, people, on, tweak) {
     const o = t.order, active = o.toggles.filter((x) => on[x.id]);
     const skip = active.map((x) => x.avoid).filter(Boolean), add = (k) => sum(active.map((x) => x[k]));
@@ -1908,23 +1911,25 @@
       swaps[id] = (swaps[id] || []).concat(to);
       return to;
     };
-    const fill = (list, target) => {
-      let n = 0;
-      for (let i = 0; list.length && n < target && i < 99; i++) {
+    // a list is used from the top, then from the top again, until there is enough
+    const take = (all, target) => {
+      const list = all.filter((id) => ok(id) || o.dish[id].parts.length || o.dish[id].swap.some(ok)), out = [];
+      for (let i = 0, n = 0; list.length && n < target && i < 99; i++) {
         const id = list[i % list.length], w = weight(id);
         // a set is used as often as the list names it, unless it would give the table far too much
         if (w > 1 && (i >= list.length || n + w > target + 1)) continue;
-        const got = fit(id);
-        got.forEach((x) => put(x, 1));
-        placed[id] = true;
-        n += sum(got.map(weight));
+        out.push(id);
+        n += w;
       }
+      return out;
     };
+    const use = (id) => { fit(id).forEach((x) => put(x, 1)); placed[id] = true; };
     const eaters = people - active.filter((x) => x.instead).length;
     if (preset.each) put(preset.each, eaters);
-    const sets = active.map((x) => x.set).filter((id) => id && preset.grill.indexOf(id) < 0);
-    fill(sets.concat(preset.grill), (preset.each ? 0 : eaters) + o.extra + preset.extra + add('meat'));
-    fill(preset.shared, Math.ceil(people / (preset.perShared || o.perShared)));
+    const meat = (preset.each ? 0 : enoughFor(o, 'meat', eaters)) + preset.extra + add('meat'), own = take(preset.grill, meat);
+    const sets = preset.each ? [] : active.map((x) => x.set).filter((id) => id && own.indexOf(id) < 0);
+    sets.concat(sets.length ? take(preset.grill, meat - sum(sets.map(weight))) : own).forEach(use);
+    take(preset.shared, enoughFor(o, 'shared', people)).forEach(use);
     active.forEach((x) => { if (x.instead) put(x.instead, 1); if (x.each) put(x.each, people); });
     let left = add('sides');
     const more = o.sides.filter(ok);
@@ -1957,8 +1962,8 @@
       const flip = Object.assign({}, s.on, { [x.id]: !s.on[x.id] });
       const other = planOrder(t, now, s.people, flip, s.tweak), off = s.on[x.id] ? other : cur, diff = (other.total - cur.total) * (s.on[x.id] ? -1 : 1);
       const none = x.avoid && !off.rows.some((r) => r.n && r.d.has.indexOf(x.avoid) >= 0);
-      // a set the preset already has, or one that is too big for it, cannot be switched
-      const has = x.set && now.grill.indexOf(x.set) >= 0, fixed = !x.set ? '' : has ? (cur.ok(x.set) ? 'already in this one' : 'swapped, see below') : (s.on[x.id] ? cur : other).placed[x.set] ? '' : 'not with this one';
+      // a set the preset already has, or one that does not go with it, cannot be switched
+      const has = x.set && off.placed[x.set], fixed = !x.set ? '' : has ? (cur.ok(x.set) ? 'already in this one' : 'swapped, see below') : (s.on[x.id] ? cur : other).placed[x.set] ? '' : 'not with this one';
       return '<label class="switch sm"><input type="checkbox" data-field="order" data-id="' + esc(x.id) + '" data-fid="order:' + esc(x.id) + '"' + (has || (s.on[x.id] && !fixed) ? ' checked' : '') + (fixed ? ' disabled' : '') + '><span class="track" aria-hidden="true"></span>' +
         '<span class="switch-l">' + esc(x.label) + '<small>' + (fixed || (x.note ? esc(x.note) + ', ' : '') + (none ? 'none in this order' : diff ? signed(diff) : 'same price')) + '</small></span></label>';
     };
@@ -2044,8 +2049,8 @@
 
   function htmlOrderWhy(t) {
     const o = t.order, n = orderState(t).people;
-    const rule = 'For ' + n + ' people that is ' + (n + o.extra) + ' meat orders (one each' + (o.extra ? ' plus ' + (o.extra === 1 ? 'one' : o.extra) + ' for the table' : '') + ') and ' + Math.ceil(n / o.perShared) + ' shared dishes, one for every ' + (o.perShared === 2 ? 'two' : o.perShared) + ' people. The shared-dish count is a rule of thumb.';
-    return duoList('How much a group normally orders', [rule].concat(o.why));
+    const rule = 'For ' + n + ' people that is ' + plural(enoughFor(o, 'meat', n), 'meat order') + ' and ' + plural(enoughFor(o, 'shared', n), 'shared dish', 'shared dishes') + (o.basis.note ? ', scaled from ' + o.basis.note : '') + '.';
+    return duoList('How much to order', [rule].concat(o.why));
   }
 
   function htmlOrder(t) {

@@ -115,31 +115,32 @@ window.TRAVEL_HUB.research = (() => {
   };
   PSJ_MENU.forEach((d) => { d.photo = PSJ_PHOTOS[d.id]; });
 
-  const PSJ_SHARED = ['seafood-pancake', 'soybean-stew', 'cold-noodles', 'cold-noodles', 'steamed-egg'];
+  // no steamed egg: it came free with the meat on Dec 24
+  const PSJ_SHARED = ['seafood-pancake', 'soybean-stew', 'cold-noodles', 'cold-noodles', 'corn-cheese', 'kimchi-pancake', 'dumplings'];
 
   const order = {
     place: 'po-seok-jeong', checked: '2026-12-24', min: 4, max: 10,
     title: 'What to order at Po Seok Jeong',
-    sub: 'Seven ways to order. Pick one, then switch things on or off: the dishes and every price follow. Prices are from the restaurant’s menu, plus 30% for tax and tip.',
-    extra: 1, perShared: 2,          // one meat order each plus one, and one shared dish for every two people
+    sub: 'Seven ways to order, scaled from what filled six of us on Dec 24. Pick one, then switch things on or off: the dishes and every price follow. Prices are from the restaurant’s menu, plus 30% for tax and tip.',
+    basis: { people: 6, meat: 5, shared: 4, note: 'what filled six of us at a late lunch on Dec 24' },   // every preset scales from this meal
     menu: PSJ_MENU,
     // dishes are added in this order until the group has enough
     presets: [
-      { id: 'usual', label: 'The usual', tag: 'Normal for a group', why: 'The normal amount for a group, with something to share at the start and stew and noodles to finish.',
-        grill: ['platter', 'pork-belly', 'bulgogi', 'pork-belly', 'pork-ribs', 'galbi', 'brisket'], shared: PSJ_SHARED },
-      { id: 'full', label: 'Everyone full', tag: 'Best value on beef', extra: 2, perShared: 3,
-        why: 'Two more meat orders than the usual for about the same price. It’s nearly all bulgogi and thin brisket at $25, with little pork. The platter costs more per order, so it’s an optional switch below.',
+      { id: 'usual', label: 'The usual', tag: 'Based on what we ate', why: 'For six, this is exactly what we had: the platter, a kimchi pancake, corn cheese and two kinds of cold noodles. Other group sizes scale from it.',
+        grill: ['platter', 'bulgogi', 'pork-belly', 'brisket', 'galbi', 'pork-ribs'], shared: ['kimchi-pancake', 'cold-noodles', 'spicy-noodles', 'corn-cheese', 'soybean-stew', 'seafood-pancake', 'cold-noodles'] },
+      { id: 'full', label: 'Everyone full', tag: 'Best value on beef', extra: 1,
+        why: 'One extra meat order in case you’re hungrier than we were. It’s nearly all bulgogi and thin brisket at $25, with little pork. The platter costs more per order, so it’s an optional switch below.',
         grill: ['bulgogi', 'brisket', 'bulgogi', 'brisket', 'pork-belly', 'bulgogi', 'brisket', 'bulgogi', 'brisket', 'bulgogi', 'pork-belly', 'brisket', 'bulgogi', 'brisket'],
-        shared: ['soybean-stew', 'cold-noodles', 'cold-noodles', 'seafood-pancake', 'steamed-egg'] },
-      { id: 'value', label: 'Lower cost', why: 'The same amount of food as the usual, from the cuts that cost $23 to $25.',
-        grill: ['brisket', 'pork-belly', 'bulgogi', 'pork-shoulder', 'brisket', 'pork-belly', 'bulgogi', 'pork-ribs'], shared: ['dumplings', 'soybean-stew', 'cold-noodles', 'steamed-egg', 'cold-noodles'] },
-      { id: 'variety', label: 'A bit of everything', why: 'As many different cuts as possible, duck and tongue included, plus the tartare and steamed egg that food writer Dennis Lee liked best.',
-        grill: ['galbi', 'brisket', 'pork-belly', 'tongue', 'bulgogi', 'duck', 'pork-jowl', 'pork-ribs', 'fresh-galbi', 'pork-shoulder', 'top-galbi'], shared: ['tartare', 'seafood-pancake', 'steamed-egg', 'spicy-noodles', 'soybean-stew'] },
-      { id: 'galbi', label: 'Short rib splurge', why: 'Mostly galbi, including their top cut at $45 an order.',
+        shared: ['soybean-stew', 'cold-noodles', 'cold-noodles', 'seafood-pancake', 'corn-cheese', 'kimchi-pancake', 'dumplings'] },
+      { id: 'value', label: 'Lower cost', why: 'About the same amount of food as the usual, from the cuts that cost $23 to $25.',
+        grill: ['brisket', 'pork-belly', 'bulgogi', 'pork-shoulder', 'brisket', 'pork-belly', 'bulgogi', 'pork-ribs'], shared: ['dumplings', 'soybean-stew', 'cold-noodles', 'cold-noodles', 'corn-cheese', 'kimchi-pancake'] },
+      { id: 'variety', label: 'A bit of everything', why: 'A different cut with every order, plus the beef tartare that food writer Dennis Lee liked.',
+        grill: ['galbi', 'brisket', 'pork-belly', 'tongue', 'bulgogi', 'duck', 'pork-jowl', 'pork-ribs', 'fresh-galbi', 'pork-shoulder', 'top-galbi'], shared: ['tartare', 'seafood-pancake', 'spicy-noodles', 'soybean-stew', 'cold-noodles', 'corn-cheese', 'dumplings'] },
+      { id: 'galbi', label: 'Short rib splurge', why: 'Heavy on galbi, including their top cut at $45 an order.',
         grill: ['top-galbi', 'platter', 'galbi', 'top-galbi', 'fresh-galbi', 'galbi'], shared: PSJ_SHARED },
-      { id: 'big', label: 'Big appetites', why: 'Two or three more meat orders than normal, for a hungry table.', extra: 2,
-        grill: ['platter', 'platter', 'pork-belly', 'bulgogi', 'pork-ribs'], shared: PSJ_SHARED },
-      { id: 'lunch', label: 'Lunch specials', tag: 'Ask first', why: 'A plate each: LA galbi with bibimbap, cold noodles, tofu stew or hangover soup. Sold on weekdays from 11:30 to 3, but not on holidays, so ask whether today counts.', extra: -1,
+      { id: 'big', label: 'Big appetites', why: 'Two or three more meat orders than we needed, for dinner or a hungrier table.', extra: 2,
+        grill: ['platter', 'platter', 'bulgogi', 'pork-belly', 'brisket', 'galbi', 'pork-ribs'], shared: PSJ_SHARED },
+      { id: 'lunch', label: 'Lunch specials', tag: 'Ask first', why: 'A plate each: LA galbi with bibimbap, cold noodles, tofu stew or hangover soup. Sold on weekdays from 11:30 to 3, but not on holidays, so ask whether today counts.',
         each: 'lunch', grill: ['brisket', 'bulgogi'], shared: [] }
     ],
     toggles: [
@@ -152,18 +153,19 @@ window.TRAVEL_HUB.research = (() => {
       { id: 'veg', label: 'One vegetarian', note: 'bibimbap, not meat', instead: 'bibimbap' },
       { id: 'soda', label: 'Soft drinks', note: 'one each', each: 'soda' }
     ],
-    sides: ['steamed-egg', 'japchae', 'dumplings', 'corn-cheese', 'wings', 'kimchi-pancake'],
+    sides: ['japchae', 'dumplings', 'corn-cheese', 'wings', 'kimchi-pancake', 'steamed-egg'],
     why: [
-      'Dining guides say to start with one meat order each and get more if you are still hungry. Two nearby restaurants’ group sets come to 1 and 1¼ each.',
-      'The Rib & Roll platter counts as five meat orders. The menu’s heading and the restaurant’s January newspaper ad both say it serves 4 to 5. One line of the menu says 3.',
+      'That’s less than the usual advice. Dining guides say one meat order each, and two nearby restaurants’ group sets come to 1 and 1¼ each.',
+      'Order this first, and add meat only if you’re still hungry. For dinner or a hungrier group, start with Big appetites.',
+      'The Rib & Roll platter counts as five meat orders. The menu’s heading says it serves 4 to 5. With four shared dishes and a free steamed egg, it fed six of us.',
       'Is the platter worth it? Its two galbi and brisket cost $109 on their own, so the chuck flap tail and 8 shrimp come to about $50 if the portions match. That’s fair if you want short rib, but five $25 orders cost $34 less.',
       'Small side dishes (banchan) come with the meal, so “More sides” means extra dishes you pay for.'
     ],
     ask: [
-      'Will we be at one grill or two? With two, Big appetites gives each its own platter.',
+      'Will we be at one grill or two? With two, ask them to split the platter.',
       'How much meat comes on the Rib & Roll platter? The menu gives no weights, and you can always add more later.',
       'Is the $25.99 lunch special on today?',
-      'Does a steamed egg come free with the meat? Two Google reviews mention one.',
+      'Does the steamed egg still come free with the meat? Ours did on Dec 24.',
       'Do you add a tip for a group of six? These totals already include about 20%.'
     ]
   };
@@ -176,10 +178,10 @@ window.TRAVEL_HUB.research = (() => {
     facts: ['Booked: Po Seok Jeong', 'Thu Dec 24, 1:45 PM', '6 people'],
     checked: '2026-12-23',
     slot: 'Thursday at 1:30 PM',
-    booked: 'Booked for 1:45 PM',
+    booked: 'Table for six',
     party: {
       size: 6, addOn: 0.3,
-      note: 'Costs are estimates for six adults: a set menu where there is one, otherwise about seven meat orders and three shared dishes. They add 30%, for roughly 10% tax and a 20% tip, and leave out drinks.'
+      note: 'Costs are estimates for six adults: a set menu where there is one, otherwise about seven meat orders and three shared dishes. They add 30%, for roughly 10% tax and a 20% tip, and leave out drinks. We ate less than that at Po Seok Jeong, so use them to compare places.'
     },
 
     order: order,
@@ -188,7 +190,7 @@ window.TRAVEL_HUB.research = (() => {
       title: 'Lunch for six, side by side',
       places: ['po-seok-jeong', 'new-seoul'],
       names: ['Po Seok Jeong', 'New Seoul'],
-      sub: 'Priced from both menus with 30% added for tax and tip. Change any amount and both totals update; bold marks the lower price. The cards below use the set order, rounded to $10.',
+      sub: 'Priced from both menus with 30% added for tax and tip. Change any amount and both totals update; bold marks the lower price. The cards below use the set order, rounded to $10. These amounts are from before we went, and come to about two meat orders more than we ate.',
       views: [
         {
           id: 'sets', label: 'Sets',
@@ -266,7 +268,7 @@ window.TRAVEL_HUB.research = (() => {
         cost: {
           food: 256, from: 'menu', url: 'https://www.poseokjeongchicago.com/menu',
           how: 'The $159 Rib & Roll platter, pork belly, bulgogi, a pancake, soybean stew and cold noodles.',
-          alt: 'Six $25.99 weekday lunch specials would be about $200, but its site says they exclude holidays.'
+          alt: 'What six of us ate came to about $290. Six $25.99 weekday lunch specials would be about $200, but its site says they exclude holidays.'
         }
       },
       {

@@ -181,7 +181,7 @@ Leave the file out and the tab disappears.
 research = { topics: [{
   id, label, title, ask, facts: [string], checked: "YYYY-MM-DD",
   slot,                                             // "Thursday at 1:30 PM": the time the bets, hours and drive are for
-  booked?,                                          // "Booked for 1:45 PM": hides the notes about unconfirmed hours and calling first
+  booked?,                                          // "Table for six": hides the notes about unconfirmed hours and calling first
   bets: [{ place: placeId, label, why }],           // cards at the top, in order
   tierText: { S, A, B, C },                         // what each letter means, shown above its places
   drive: { origin, benchmark: placeId, maxExtra (minutes), note },
@@ -218,18 +218,18 @@ kept apart for each view and last until the page is reloaded.
 
 ```
 Order = { place: placeId, title, sub, checked, min, max,             // min and max people; it starts at party.size
-          extra, perShared,                                          // meat orders = people + extra; shared dishes = people / perShared, rounded up
+          basis: { people, meat, shared, note },                     // a real meal: how much filled how many. Other group sizes scale from it
           menu: [{ id, name, menu?, note?, price, course: "grill" | "side" | "finish" | "plate" | "drink",
                    meat?, has?: [string], swap?: [dishId], parts?: [dishId],
                    photo?: { src, big?, by, url } }],                // loaded from where it was published: `by` is the credit, `url` its page
-          presets: [{ id, label, tag?, why, extra?, perShared?, each?: dishId, grill: [dishId], shared: [dishId] }],
+          presets: [{ id, label, tag?, why, extra?, each?: dishId, grill: [dishId], shared: [dishId] }],
           toggles: [{ id, label, note?, avoid?, meat?, sides?, each?: dishId, instead?: dishId, set?: dishId }],
           sides: [dishId], why: [string], ask: [string] }
 ```
 
 A preset's `grill` and `shared` lists are filled in order (then from the top again) until the group has enough, so one preset works for any
-number of people. A preset's own `extra` is added to the general one, its `perShared` replaces it, and `each` gives everyone that dish instead of
-the first meat order. A toggle's `set` puts that dish on the grill first, in place of as many meat orders as it counts for.
+number of people. `basis` sets how much is enough, rounded to whole orders; after another meal, change it and every preset follows.
+A preset's `extra` adds meat orders to that, and `each` gives everyone that dish instead of the meat. A toggle's `set` puts that dish on the grill first, in place of as many meat orders as it counts for.
 `meat` is how many meat orders a dish counts as; one that counts as several is used only as often as the list names it. A toggle with `avoid`
 drops every dish whose `has` includes that word: a set is replaced by its `parts`, anything else by the next of its `swap` dishes. `meat` and
 `sides` on a toggle add that many (the extra sides come from `order.sides`), `each` adds one per person, and `instead` gives one person that dish
