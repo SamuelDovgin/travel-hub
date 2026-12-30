@@ -2158,13 +2158,20 @@
     const clock = (minutes) => fmtTime((minutes + 1440) % 1440);
     const timeline = '<ol class="outing-timeline">' + arr(o.timeline).map((x) => {
       const target = parseTime(x.target);
-      const travel = num(x.travelMinutes);
-      const deadline = target != null && travel != null && travel >= 0 ? target - travel : null;
-      const times = deadline == null ? '' : '<div class="outing-departures" aria-label="' + esc(x.departureAction || 'Leave') + ' times">' +
-        '<div class="outing-early"><span>' + esc(x.departureAction || 'Leave') + ' · 5 min early</span><strong>' + clock(deadline - 5) + '</strong></div>' +
-        '<div class="outing-latest"><span>Latest · late after</span><strong>' + clock(deadline) + '</strong></div></div>';
-      const timing = deadline == null ? esc(x.time) : 'Arrival target<br><strong>' + clock(target) + '</strong>';
-      return '<li' + (x.fixed ? ' class="outing-fixed"' : '') + '><div class="outing-time">' + timing + '</div><span class="outing-marker" aria-hidden="true">' + esc(x.icon) + '</span><div class="outing-step"><h3>' + esc(x.title) + (x.fixed || x.status ? ' <span class="pill ok">' + esc(x.status || 'Reserved') + '</span>' : '') + '</h3>' + times + '<p>' + esc(x.detail) + '</p>' + (x.from && x.to ? '<p class="price-links">' + extLink(outingRoute(x), 'Directions') + '</p>' : '') + '</div></li>';
+      const modes = [x].concat(arr(x.alternatives).map((alt) => ({ ...x, ...alt })));
+      const hasModes = modes.length > 1;
+      const routeOption = (m) => {
+        const travel = num(m.travelMinutes);
+        const deadline = target != null && travel != null && travel >= 0 ? target - travel : null;
+        const times = deadline == null ? '' : '<div class="outing-departures" aria-label="' + esc(m.departureAction || 'Leave') + ' times">' +
+          '<div class="outing-early"><span>' + esc(m.departureAction || 'Leave') + ' · 5 min early</span><strong>' + clock(deadline - 5) + '</strong></div>' +
+          '<div class="outing-latest"><span>Latest · late after</span><strong>' + clock(deadline) + '</strong></div></div>';
+        const directions = m.from && m.to ? '<p class="price-links">' + extLink(outingRoute(m), hasModes ? (m.mode === 'driving' ? 'Driving directions' : 'Walking directions') : 'Directions') + '</p>' : '';
+        return hasModes ? '<div class="outing-route-option"><div class="outing-mode-heading"><strong>' + esc(m.travelLabel) + '</strong><span>' + esc(travel) + ' min budget' + (m.budgetNote ? ' · ' + esc(m.budgetNote) : '') + '</span></div>' + times + directions + '</div>' : times + '<p>' + esc(x.detail) + '</p>' + directions;
+      };
+      const timing = target == null ? esc(x.time) : 'Arrival target<br><strong>' + clock(target) + '</strong>';
+      const options = hasModes ? '<div class="outing-route-options">' + modes.map(routeOption).join('') + '</div><p>' + esc(x.detail) + '</p>' : routeOption(x);
+      return '<li' + (x.fixed ? ' class="outing-fixed"' : '') + '><div class="outing-time">' + timing + '</div><span class="outing-marker" aria-hidden="true">' + esc(x.icon) + '</span><div class="outing-step"><h3>' + esc(x.title) + (x.fixed || x.status ? ' <span class="pill ok">' + esc(x.status || 'Reserved') + '</span>' : '') + '</h3>' + options + '</div></li>';
     }).join('') + '</ol>';
     const sources = '<ul class="sources">' + arr(o.sources).map((s) => '<li>' + extLink(safeUrl(s[1]), esc(s[0])) + '</li>').join('') + '</ul>';
     return '<header class="masthead masthead-sm"><div class="wrap masthead-inner">' + tabsHTML('outings') +

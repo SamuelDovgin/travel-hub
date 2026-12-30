@@ -1017,3 +1017,12 @@ button.od-photo { cursor: zoom-in; }
   .outing-step { grid-column: 2; grid-row: 2; }
   .outing-timeline li:not(:last-child)::before { left: 14px; top: 36px; bottom: -12px; }
 }
+
+/* Compare alternative ways to reach the same appointment. */
+.outing-route-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+.outing-route-option { min-width: 0; border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
+.outing-mode-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 10px; }
+.outing-mode-heading strong { font-size: 1rem; }
+.outing-mode-heading span { font-size: .75rem; color: var(--muted); }
+.outing-route-option .outing-departures { max-width: none; }
+@media (max-width: 860px) { .outing-route-options { grid-template-columns: minmax(0, 1fr); } }

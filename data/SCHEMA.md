@@ -249,8 +249,8 @@ tab is hidden when no outings exist. Keep private confirmation codes and manage-
 ```
 Outing = { id, title, label, dates, guests, checked, alert,
   venues: [{ icon, name, address, time, status, note, url }],
-  timeline: [{ time?, target?, travelMinutes?, departureAction?, icon, title, detail, fixed?, status?, from?, to?, mode? }],
+  timeline: [{ time?, target?, travelMinutes?, departureAction?, icon, title, detail, fixed?, status?, from?, to?, mode?, travelLabel?, budgetNote?, alternatives?: [{ travelLabel, travelMinutes, departureAction, mode, budgetNote? }] }],
   sources: [[label, url]] }
 ```
 
-For travel entries, target is the arrival time and travelMinutes is the full planning budget; the latest departure is target minus travelMinutes, and the recommended departure is five minutes earlier. Fixed events use time. Entries with from/to/mode have directions links.
+For travel entries, target is the arrival time and travelMinutes is the full planning budget; the latest departure is target minus travelMinutes, and the recommended departure is five minutes earlier. Fixed events use time. Entries with from/to/mode have directions links. Alternatives inherit the same target and addresses and calculate their own departure times from their travel budget; show walking and rideshare alternatives side by side.

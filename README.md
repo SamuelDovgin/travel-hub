@@ -31,6 +31,7 @@ as fake, and it never mixes with the real numbers. Without the flag you see the 
 | `data/reviews.js` | Guest review scores by site, and graded breakfast reviews for the ski hotels (checked 2026-12-22). |
 | `data/quotes.js` | Booking-site rates side by side, refundable and not: Chase Travel, Priceline and Super.com for the two-night MLK ski trip (2026-12-23). |
 | `data/research.js` | The **Research** tab: one-off questions that are not trips (Korean BBQ near Chicago, 2026-12-23, and what to order there, 2026-12-24). |
+| `data/outings.js` | **Outings** tab: reservations, timelines, parking and directions for short outings. |
 | `data/SCHEMA.md` | The exact data format, with field notes. |
 | `js/app.js` | Rendering, calculator and routing (vanilla JS, no dependencies). |
 | `css/style.css` | Styles. System fonts only, light and dark mode follow the OS. |
@@ -40,6 +41,7 @@ as fake, and it never mixes with the real numbers. Without the flag you see the 
 
 ## Using the page
 
+- **Outings** (`#/outings`): quick itineraries with booked times, overnight parking comparisons and directions. Reservation access tokens are not stored; only explicitly approved outing data is published.
 - **Home:** filter by group (MLK weekend, ski weekend, March), open a trip card, see what each trip costs with the hotel on Hyatt
   points, compare the top-tier hotel per trip for one room and for two, or compare every trip in the side-by-side table.
   A card's "from $X" is the cheapest combination of nonstop flights and hotel; "recommended $Y" is the first quick pick.
