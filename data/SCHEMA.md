@@ -247,11 +247,10 @@ Sets `window.TRAVEL_HUB.outings` (an array), shown on the Outings tab
 tab is hidden when no outings exist. Keep private confirmation codes and manage-booking tokens outside the repo.
 
 ```
-Outing = { id, title, label, dates, guests, checked, parkingWindow, parkingSearch, alert,
+Outing = { id, title, label, dates, guests, checked, alert,
   venues: [{ icon, name, address, time, status, note, url }],
-  timeline: [{ time, icon, title, detail, fixed?, from?, to?, mode? }],
-  parking: [{ name, address, price, walk, tag, note, url }],
+  timeline: [{ time?, target?, travelMinutes?, departureAction?, icon, title, detail, fixed?, status?, from?, to?, mode? }],
   sources: [[label, url]] }
 ```
 
-Parking price strings specify whether the quote includes fees. Timeline entries with optional from/to/mode have live directions links.
+For travel entries, target is the arrival time and travelMinutes is the full planning budget; the latest departure is target minus travelMinutes, and the recommended departure is five minutes earlier. Fixed events use time. Entries with from/to/mode have directions links.
