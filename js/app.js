@@ -478,7 +478,7 @@
       meta.updated = latest || null;
     }
     const searchFixes = raw.searchFixes && typeof raw.searchFixes === 'object' ? raw.searchFixes : {};
-    return { meta: meta, groups: groups, groupById: groupById, plans: plans, reviews: normReviews(raw.reviews), quotes: normQuotes(raw.quotes), research: normResearch(raw.research), searchFixes: searchFixes };
+    return { meta: meta, groups: groups, groupById: groupById, plans: plans, reviews: normReviews(raw.reviews), quotes: normQuotes(raw.quotes), research: normResearch(raw.research), outings: arr(raw.outings).filter((o) => o && o.id && o.title), searchFixes: searchFixes };
   }
 
   /* ====================================================================
@@ -810,11 +810,11 @@
   /* ====================================================================
    * 5. Home view
    * ================================================================== */
-  /* Trips | Research. Hidden when there is no research to show (the demo data has none). */
+  /* Optional section tabs stay hidden when their data is absent (including demo data). */
   function tabsHTML(current) {
-    if (!HUB.research.length) return '';
+    if (!HUB.research.length && !HUB.outings.length) return '';
     const tab = (id, href, label) => '<a class="tab" href="' + href + '"' + (id === current ? ' aria-current="page"' : '') + '>' + label + '</a>';
-    return '<nav class="tabs" aria-label="Sections">' + tab('home', '#/', 'Trips') + tab('research', '#/research', 'Research') + '</nav>';
+    return '<nav class="tabs" aria-label="Sections">' + tab('home', '#/', 'Trips') + (HUB.research.length ? tab('research', '#/research', 'Research') : '') + (HUB.outings.length ? tab('outings', '#/outings', 'Outings') : '') + '</nav>';
   }
 
   function footerHTML() {
@@ -2148,6 +2148,29 @@
       '<footer class="foot"><div class="wrap"><p class="muted">Ratings, hours' + (t.places.some((p) => p.drive) ? ', prices and drive times' : ' and prices') + ' are snapshots from the date above.' + (t.booked ? '' : ' Call before you go.') + '</p></div></footer>';
   }
 
+  /* ---- Local outings ------------------------------------------------- */
+  const outingMap = (address) => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(address);
+  const outingRoute = (x) => 'https://www.google.com/maps/dir/?api=1&origin=' + encodeURIComponent(x.from) + '&destination=' + encodeURIComponent(x.to) + '&travelmode=' + encodeURIComponent(x.mode);
+  function outingsHTML(o) {
+    const topics = HUB.outings.length > 1 ? '<nav class="filters" aria-label="Outings">' + HUB.outings.map((x) =>
+      '<a class="fchip" href="#/outings/' + encodeURIComponent(x.id) + '"' + (x === o ? ' aria-current="page"' : '') + '>' + esc(x.label) + '</a>').join('') + '</nav>' : '';
+    const venues = arr(o.venues).map((v) => '<article class="outing-venue"><div class="outing-venue-head"><span class="outing-icon" aria-hidden="true">' + esc(v.icon) + '</span><div><strong>' + esc(v.time) + '</strong><span class="pill ok">' + esc(v.status) + '</span></div></div><h3>' + esc(v.name) + '</h3><p class="muted">' + esc(v.address) + '</p><p>' + esc(v.note) + '</p><p class="price-links">' + extLink(outingMap(v.address), 'Map') + extLink(safeUrl(v.url), 'Website') + '</p></article>').join('');
+    const timeline = '<ol class="outing-timeline">' + arr(o.timeline).map((x) =>
+      '<li' + (x.fixed ? ' class="outing-fixed"' : '') + '><div class="outing-time">' + esc(x.time) + '</div><span class="outing-marker" aria-hidden="true">' + esc(x.icon) + '</span><div class="outing-step"><h3>' + esc(x.title) + (x.fixed ? ' <span class="pill ok">Reserved</span>' : '') + '</h3><p>' + esc(x.detail) + '</p>' + (x.from && x.to ? '<p class="price-links">' + extLink(outingRoute(x), 'Directions') + '</p>' : '') + '</div></li>').join('') + '</ol>';
+    const parking = arr(o.parking).map((p, i) => '<article class="outing-parking' + (i === 0 ? ' outing-top-pick' : '') + '"><span class="pill ' + (i === 0 ? 'ok' : '') + '">' + esc(p.tag) + '</span><h3>' + esc(p.name) + '</h3><p class="outing-price">' + esc(p.price) + '</p><p class="muted">' + esc(p.address) + ' · ' + esc(p.walk) + '</p><p>' + esc(p.note) + '</p><p class="price-links">' + extLink(safeUrl(p.url), i < 2 ? 'View on SpotHero' : 'Hotel parking details') + extLink(outingMap(p.address), 'Map') + '</p></article>').join('');
+    const sources = '<ul class="sources">' + arr(o.sources).map((s) => '<li>' + extLink(safeUrl(s[1]), esc(s[0])) + '</li>').join('') + '</ul>';
+    return '<header class="masthead masthead-sm"><div class="wrap masthead-inner">' + tabsHTML('outings') +
+      '<p class="eyebrow">' + esc(o.dates) + ' · ' + esc(o.guests) + '</p><h1 class="mast-title" id="page-title" tabindex="-1">' + esc(o.title) + '</h1>' +
+      '<p class="mast-sub">Park once, dinner, hotel break, karaoke and back to the hotel.</p></div></header>' +
+      '<main id="main" class="wrap main outing-page" tabindex="-1">' + topics +
+      '<div class="outing-venues">' + venues + '</div>' +
+      '<aside class="outing-alert"><strong>NYE traffic</strong><p>' + esc(o.alert) + '</p></aside>' +
+      '<div class="outing-layout">' + panelHTML('outing-timeline', 'The night', 'All times are local. Allow extra time if dinner or traffic runs long.', '', timeline) +
+      panelHTML('outing-parking', 'Overnight parking', esc(o.parkingWindow), extLink(safeUrl(o.parkingSearch), 'Compare spots'), '<p class="outing-parking-note">SpotHero totals for this exact 20-hour window, checked ' + esc(longDate(o.checked)) + '. Parking is not booked; prices and availability can change.</p>' + parking) + '</div>' +
+      '<details class="panel outing-sources"><summary>Sources &amp; research</summary>' + sources + '<p class="fine">Route estimates are rounded from mapped routes, with added holiday and rideshare pickup buffers. Reservation details were supplied by the traveler; no booking links or confirmation codes are stored here.</p></details></main>' +
+      '<footer class="foot"><div class="wrap"><p>Leave the car parked all night. Check live ride ETAs and parking terms before departure.</p></div></footer>';
+  }
+
   /* ---- context + regions ---------------------------------------------- */
   function buildCtx(plan, sel) {
     const ctx = { cur: computeFromSel(plan, sel), flightTrip: { out: {}, ret: {} }, lodgeTrip: {}, cheapest: { out: null, ret: null }, pickTotals: [], matched: -1, combos: [] };
@@ -2418,7 +2441,7 @@
    * 8. Routing + boot
    * ================================================================== */
   function parseRoute() {
-    const m = /^#\/(plan|research)(?:\/([^?#]*))?(?:$|[?#])/.exec(location.hash || '');
+    const m = /^#\/(plan|research|outings)(?:\/([^?#]*))?(?:$|[?#])/.exec(location.hash || '');
     if (!m || (m[1] === 'plan' && !m[2])) return { name: 'home' };
     const id = m[2] || '';
     try { return { name: m[1], id: decodeURIComponent(id) }; } catch (err) { return { name: m[1], id: id }; }
@@ -2483,6 +2506,14 @@
     if (state.navCount > 0) focusHeading();
   }
 
+  function showOutings(o) {
+    view.mode = 'outings'; view.planId = null; view.topicId = null;
+    document.title = o.label + ' · Outings · ' + HUB.meta.title;
+    appEl.innerHTML = outingsHTML(o);
+    jumpTo(0);
+    if (state.navCount > 0) focusHeading();
+  }
+
   function showMissing(id) {
     view.mode = 'missing'; view.planId = null;
     document.title = 'Trip not found · ' + HUB.meta.title;
@@ -2511,6 +2542,7 @@
       const plan = HUB.plans.filter((p) => p.id === r.id)[0];
       if (plan) showPlan(plan); else showMissing(r.id);
     } else if (r.name === 'research' && HUB.research.length) showResearch(findById(HUB.research, r.id) || HUB.research[0]);
+    else if (r.name === 'outings' && HUB.outings.length) showOutings(findById(HUB.outings, r.id) || HUB.outings[0]);
     else showHome();
     state.navCount++;
   }

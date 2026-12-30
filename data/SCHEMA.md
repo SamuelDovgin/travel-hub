@@ -239,3 +239,19 @@ menu order is the order dishes are listed in. Choices last until the page is rel
 `cost.food` is the whole party's food before tax and tip. The page shows `food x (1 + party.addOn)` rounded to $10, and that divided by
 `party.size`. `from` says where the prices came from: the restaurant's own menu, a listing or reviewers, or a comparison with similar
 places (shown as "Rough guess"). `how` says what was ordered, `alt` another way to order, and `url` links the prices.
+
+## Outings: `data/outings.js`
+
+Sets `window.TRAVEL_HUB.outings` (an array), shown on the Outings tab
+(`#/outings` or `#/outings/<id>`). Omit the data script for the public copy; the
+tab is hidden when no outings exist. Keep private confirmation codes and manage-booking tokens outside the repo.
+
+```
+Outing = { id, title, label, dates, guests, checked, parkingWindow, parkingSearch, alert,
+  venues: [{ icon, name, address, time, status, note, url }],
+  timeline: [{ time, icon, title, detail, fixed?, from?, to?, mode? }],
+  parking: [{ name, address, price, walk, tag, note, url }],
+  sources: [[label, url]] }
+```
+
+Parking price strings specify whether the quote includes fees. Timeline entries with optional from/to/mode have live directions links.
