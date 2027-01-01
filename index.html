@@ -2,31 +2,29 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#0d1830">
-  <title>Travel Hub</title>
+  <meta name="robots" content="noindex">
+  <title>Where should we go? Group trips, 2027</title>
+  <!-- What a group chat shows when the link is pasted. -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Where should we go?">
+  <meta property="og:description" content="San Francisco or New Orleans in March, and maybe Mexico City in October. Pick your city to see flights, places to stay and your cost.">
+  <meta property="og:image" content="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Golden_Gate_Bridge_as_seen_from_Battery_East.jpg/1280px-Golden_Gate_Bridge_as_seen_from_Battery_East.jpg">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css?v=5c92bd4181ba">
+  <link rel="stylesheet" href="css/style.css?v=ec8d4d910b10">
 </head>
 <body>
-  <button type="button" class="skip" data-action="skip">Skip to content</button>
-  <div id="demo-banner" class="demo-banner" role="status" hidden></div>
+  <button type="button" class="skip" data-a="skip">Skip to content</button>
   <div id="app"></div>
-  <noscript>
-    <p class="noscript">Travel Hub needs JavaScript to render. Open this page in a normal browser window.</p>
-  </noscript>
+  <noscript><p class="noscript">This page needs JavaScript. Open it in a normal browser window.</p></noscript>
 
-  <!-- Classic scripts only (no modules / fetch) so this works when opened straight from disk. -->
-  <script src="data/plans.js?v=2aa4a456f727"></script>
-  <script src="data/plans-mlk.js?v=6ba4c5d08d7a"></script>
-  <script src="data/plans-ski.js?v=830c0ea7c3f5"></script>
-  <script src="data/plans-march.js?v=33abb7250086"></script>
-  <script src="data/tiers.js?v=ef246d8b1b16"></script>
-  <script src="data/reviews.js?v=755e96c28e66"></script>
-  <script src="data/quotes.js?v=ceae9dd5ae44"></script>
-  <script src="data/research.js?v=2c9cc02cf32a"></script>
-  <script src="data/outings.js?v=b255983884b4"></script>
-  <script src="js/app.js?v=7f66867259b5"></script>
+  <!-- Classic scripts only (no modules or fetch), so this also works when opened straight from disk. -->
+  <script src="data/plans.js?v=f416139b6a3c"></script>
+  <script src="data/trip-san-francisco.js?v=191d541e0a21"></script>
+  <script src="data/trip-new-orleans.js?v=72c6eedea0e8"></script>
+  <script src="data/trip-mexico-city.js?v=1be15517df44"></script>
+  <script src="js/app.js?v=ad07a9374d13"></script>
 </body>
 </html>
