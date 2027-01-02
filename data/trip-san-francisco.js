@@ -1,5 +1,5 @@
-/* San Francisco in March. Flights: research/2027-01-01-google-flights.md. Hotels: research/2027-01-01-google-hotels-hyatt.md.
- * Airbnbs: research/2027-01-01-airbnb.md. In every flight and stay list the first row is the suggestion. */
+/* San Francisco in March. Flights: research/2027-01-01-google-flights.md. Hotels: research/2027-01-01-two-person-rooms.md.
+ * Points: research/2027-01-01-hyatt-points.md. Airbnbs: research/2027-01-01-airbnb.md. In every flight and stay list the first row is the suggestion. */
 (function () {
   // The same Chicago departures cost the same on both Fridays. Totals are for the party of 4.
   const chicagoOut = [
@@ -22,10 +22,10 @@
     group: 'march',
     name: 'San Francisco',
     color: '#c0362c',
-    pitch: 'The cheaper March trip. Two of us already live there.',
+    pitch: 'The cheapest for the whole group, because two of us already live there.',
     home: 'sf',
     people: { chi: 4, sf: 2, ny: 0 },
-    perRoom: 4,
+    perRoom: 2,
     photo: {
       src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Golden_Gate_Bridge_as_seen_from_Battery_East.jpg/1280px-Golden_Gate_Bridge_as_seen_from_Battery_East.jpg',
       page: 'https://commons.wikimedia.org/wiki/File:Golden_Gate_Bridge_as_seen_from_Battery_East.jpg',
@@ -77,24 +77,26 @@
       }
     },
 
-    // Hotel `price` is one room for up to 4 people for the whole stay, taxes and fees included. `flex` is the cheapest rate with free cancellation.
+    // Hotel `price` is one room for two people for the whole stay, taxes and fees included. `flex` is the cheapest rate with free cancellation.
+    // `points` is that room for the whole stay in Hyatt points.
+    hotelNote: 'Most of these rooms have one king bed. A room with two beds cost about the same where we checked.',
     hotels: [
-      { code: 'sford', name: 'Hyatt Regency Downtown SOMA', search: 'Hyatt Regency San Francisco Downtown SOMA', area: 'SoMa, near Union Square', rating: 4.2, reviews: '4.8K', sleeps: 4, beds: '2 queens',
-        note: 'The cheapest Hyatt both weekends.', points: { 'mar-5': 15000 },
-        price: { 'mar-5': 558, 'mar-12': 553 }, flex: { 'mar-5': [627, 'Mar 1'], 'mar-12': [635, 'Mar 8'] } },
-      { code: 'sfozs', name: 'Hyatt Place Downtown', search: 'Hyatt Place San Francisco Downtown', area: 'Mission Bay', rating: 4.3, reviews: '936', sleeps: 4, beds: { 'mar-5': 'king and a sofa bed', 'mar-12': '2 queens' },
-        breakfast: true, points: { 'mar-5': 15000 },
-        price: { 'mar-5': 611, 'mar-12': 583 }, flex: { 'mar-5': [716, 'Mar 2'], 'mar-12': [684, 'Mar 9'] } },
-      { code: 'sfous', name: 'Grand Hyatt San Francisco', search: 'Grand Hyatt San Francisco', area: 'Union Square', rating: 4.3, reviews: '4.6K', sleeps: 4, beds: '2 doubles', points: { 'mar-5': 15000 },
-        price: { 'mar-5': 613, 'mar-12': 663 }, flex: { 'mar-5': [690, 'Mar 1'], 'mar-12': [743, 'Mar 8'] } },
-      { code: 'sfofw', name: 'Hyatt Centric Fisherman’s Wharf', search: 'Hyatt Centric Fisherman\'s Wharf San Francisco', area: 'Fisherman’s Wharf', rating: 4.2, reviews: '3.1K', sleeps: 4, beds: '2 doubles',
-        price: { 'mar-5': 671, 'mar-12': 655 }, flex: { 'mar-5': [759, 'Mar 2'], 'mar-12': [733, 'Mar 8'] } },
-      { code: 'sfojd', name: 'Hotel Kabuki', search: 'Hotel Kabuki San Francisco', area: 'Japantown', rating: 4.2, reviews: '1.9K', sleeps: 4, beds: '2 doubles',
-        price: { 'mar-5': 840, 'mar-12': 854 }, flex: { 'mar-5': [973, 'Mar 1'], 'mar-12': [961, 'Mar 8'] } },
-      { code: 'sfors', name: 'Hyatt Regency San Francisco', search: 'Hyatt Regency San Francisco Embarcadero', area: 'Embarcadero waterfront', rating: 4.4, reviews: '7.5K', sleeps: 4, beds: '2 queens',
-        price: { 'mar-5': 866, 'mar-12': 1011 }, flex: { 'mar-5': [866, 'Mar 1'], 'mar-12': [1011, 'Mar 8'] } },
-      { code: 'sfojl', name: 'The Laurel Inn', search: 'The Laurel Inn San Francisco', area: 'Laurel Heights', rating: 4.3, reviews: '306', sleeps: 4, beds: '2 doubles', note: 'A small hotel away from downtown.',
-        price: { 'mar-5': 995, 'mar-12': 1119 }, flex: { 'mar-5': [1115, 'Mar 2'], 'mar-12': [1290, 'Mar 9'] } }
+      { code: 'sfous', name: 'Grand Hyatt San Francisco', search: 'Grand Hyatt San Francisco', area: 'Union Square', rating: 4.3, reviews: '4.6K', sleeps: 2, beds: '1 king', note: 'The cheapest Hyatt on Mar 5 to 7.',
+        price: { 'mar-5': 473, 'mar-12': 523 }, flex: { 'mar-5': [539, 'Mar 1'], 'mar-12': [594, 'Mar 8'] }, points: { 'mar-5': 30000, 'mar-12': 50000 } },
+      { code: 'sfozs', name: 'Hyatt Place Downtown', search: 'Hyatt Place San Francisco Downtown', area: 'Mission Bay', rating: 4.3, reviews: '936', sleeps: 2, beds: '1 king',
+        breakfast: true,
+        price: { 'mar-5': 500, 'mar-12': 499 }, flex: { 'mar-5': [586, 'Mar 2'], 'mar-12': [586, 'Mar 9'] }, points: { 'mar-5': 35000, 'mar-12': 50000 } },
+      { code: 'sfofw', name: 'Hyatt Centric Fisherman’s Wharf', search: 'Hyatt Centric Fisherman\'s Wharf San Francisco', area: 'Fisherman’s Wharf', rating: 4.2, reviews: '3.1K', sleeps: 2, beds: '1 king',
+        note: 'The cheapest on Mar 12 to 14, and the fewest points both weekends.',
+        price: { 'mar-5': 508, 'mar-12': 488 }, flex: { 'mar-5': [571, 'Mar 1'], 'mar-12': [545, 'Mar 8'] }, points: { 'mar-5': 24000, 'mar-12': 40000 } },
+      { code: 'sford', name: 'Hyatt Regency Downtown SOMA', search: 'Hyatt Regency San Francisco Downtown SOMA', area: 'SoMa, near Union Square', rating: 4.2, reviews: '4.8K', sleeps: 2, beds: '1 king',
+        price: { 'mar-5': 538, 'mar-12': 531 }, flex: { 'mar-5': [604, 'Mar 1'], 'mar-12': [609, 'Mar 8'] }, points: { 'mar-5': 35000, 'mar-12': 50000 } },
+      { code: 'sfojd', name: 'Hotel Kabuki', search: 'Hotel Kabuki San Francisco', area: 'Japantown', rating: 4.2, reviews: '1.9K', sleeps: 2, beds: '1 king',
+        price: { 'mar-5': 701, 'mar-12': 711 }, flex: { 'mar-5': [810, 'Mar 1'], 'mar-12': [798, 'Mar 8'] }, points: { 'mar-5': 30000, 'mar-12': 50000 } },
+      { code: 'sfors', name: 'Hyatt Regency San Francisco', search: 'Hyatt Regency San Francisco 5 Embarcadero Center', area: 'Embarcadero waterfront', rating: 4.4, reviews: '7.5K', sleeps: 2, beds: '1 king', note: 'Good value on points.',
+        price: { 'mar-5': 796, 'mar-12': 941 }, flex: { 'mar-5': [796, 'Mar 1'], 'mar-12': [941, 'Mar 8'] }, points: { 'mar-5': 30000, 'mar-12': 50000 } },
+      { code: 'sfojl', name: 'The Laurel Inn', search: 'The Laurel Inn San Francisco', area: 'Laurel Heights', rating: 4.3, reviews: '306', sleeps: 2, beds: '1 queen', note: 'A small hotel away from downtown.',
+        price: { 'mar-5': 851, 'mar-12': 978 }, flex: { 'mar-5': [953, 'Mar 2'], 'mar-12': [1129, 'Mar 9'] }, points: { 'mar-5': 40000, 'mar-12': 60000 } }
     ],
 
     // Airbnb `price` is the whole place for the whole stay with Airbnb's fees, before tax.
@@ -113,7 +115,7 @@
     facts: [
       { text: 'March days are about 62°F and nights about 49°F. Bring a jacket.', source: ['Current Results', 'https://www.currentresults.com/Weather/US/average-city-temperatures-in-march.php'] },
       { text: 'From Chicago, most flights cost the same at any hour, so pick the time you like.' },
-      { text: 'Both weekends cost about the same.' }
+      { text: 'Paying cash, both weekends cost about the same. Hotels take 30 to 40% fewer points on Mar 5 to 7.' }
     ]
   });
 })();

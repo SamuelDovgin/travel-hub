@@ -1,5 +1,5 @@
 /* Mexico City in October. Flights: research/2027-01-01-google-flights.md. Hotels: research/2027-01-01-google-hotels-hyatt.md.
- * Airbnbs: research/2027-01-01-airbnb.md. In every flight and stay list the first row is the suggestion. */
+ * Points: research/2027-01-01-hyatt-points.md. Airbnbs: research/2027-01-01-airbnb.md. In every flight and stay list the first row is the suggestion. */
 window.TRAVEL_HUB.trips.push({
   id: 'mexico',
   group: 'fall',
@@ -75,20 +75,21 @@ window.TRAVEL_HUB.trips.push({
     }
   },
 
-  // Hotel `price` is one room for the whole stay, taxes and fees included, by how many people are in it.
+  // Hotel `price` is one room for the whole stay, taxes and fees included, by how many people are in it. `points` is one room for the whole stay,
+  // and { 2: ... } where Hyatt only had rooms for two on points.
   hotels: [
     { code: 'mexrm', name: 'Hyatt Regency Insurgentes', search: 'Hyatt Regency Mexico City Insurgentes', area: 'Colonia Nápoles, south of Roma', rating: 4.5, reviews: '668', sleeps: 3, beds: '2 queens',
       note: 'The best value for a group: two real beds for three people.',
-      price: { 'oct-22': { 2: 649, 3: 777 } }, flex: { 'oct-22': [null, 'Oct 19'] } },
+      price: { 'oct-22': { 2: 649, 3: 777 } }, flex: { 'oct-22': [null, 'Oct 19'] }, points: { 'oct-22': 45000 } },
     { code: 'mexxs', name: 'Hyatt House Santa Fe', search: 'Hyatt House Mexico City Santa Fe', area: 'Santa Fe, 8 to 9 miles west of Roma', rating: 4.5, reviews: '1.2K', sleeps: 3, beds: 'king and a sofa bed',
       breakfast: true, note: 'Cheapest, but in a business district far from the sights.',
-      price: { 'oct-22': { 2: 428, 3: 558 } } },
-    { code: 'mexaz', name: 'Andaz Condesa', search: 'Andaz Mexico City Condesa', area: 'Condesa, 7 minutes’ walk from Parque México', rating: 4.4, reviews: '845', sleeps: 3, beds: '2 doubles', note: 'The best location of the Hyatts.',
-      price: { 'oct-22': { 2: 1432, 3: 1591 } } },
+      price: { 'oct-22': { 2: 428, 3: 558 } }, points: { 'oct-22': { 2: 13500 } } },
+    { code: 'mexaz', name: 'Andaz Condesa', search: 'Andaz Mexico City Condesa by Hyatt', area: 'Condesa, 7 minutes’ walk from Parque México', rating: 4.4, reviews: '845', sleeps: 3, beds: '2 doubles', note: 'The best location of the Hyatts.',
+      price: { 'oct-22': { 2: 1432, 3: 1591 } }, points: { 'oct-22': 75000 } },
     { code: 'mexhr', name: 'Hyatt Regency Mexico City', search: 'Hyatt Regency Mexico City Polanco', area: 'Polanco', rating: 4.7, reviews: '10.3K', sleeps: 2, beds: 'king or 2 twins', note: 'The best rated, but it only fits two to a room.',
-      price: { 'oct-22': { 2: 1116 } } },
+      price: { 'oct-22': { 2: 1116 } }, points: { 'oct-22': 75000 } },
     { code: 'mexph', name: 'Park Hyatt Polanco', search: 'Park Hyatt Mexico City Polanco', area: 'Polanco', sleeps: 4, beds: '2 queens', note: 'Brand new, so there are no guest reviews yet.',
-      price: { 'oct-22': { 4: 3298 } }, flex: { 'oct-22': [null, 'Oct 19'] } }
+      price: { 'oct-22': { 4: 3298 } }, flex: { 'oct-22': [null, 'Oct 19'] }, points: { 'oct-22': { 2: 120000 } } }
   ],
 
   // Airbnb `price` is the whole place for the whole stay with Airbnb's fees, before tax.

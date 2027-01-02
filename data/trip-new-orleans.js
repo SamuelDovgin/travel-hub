@@ -1,13 +1,13 @@
-/* New Orleans in March. Flights: research/2027-01-01-google-flights.md. Hotels: research/2027-01-01-google-hotels-hyatt.md.
- * Airbnbs: research/2027-01-01-airbnb.md. In every flight and stay list the first row is the suggestion. */
+/* New Orleans in March. Flights: research/2027-01-01-google-flights.md. Hotels: research/2027-01-01-two-person-rooms.md.
+ * Points: research/2027-01-01-hyatt-points.md. Airbnbs: research/2027-01-01-airbnb.md. In every flight and stay list the first row is the suggestion. */
 window.TRAVEL_HUB.trips.push({
   id: 'nola',
   group: 'march',
   name: 'New Orleans',
   color: '#6b3fa0',
-  pitch: 'Warmer and livelier, but everyone has to fly and it costs more.',
+  pitch: 'Warmer and livelier, but everyone has to fly and it costs the most.',
   people: { chi: 4, sf: 2, ny: 0 },
-  perRoom: 4,
+  perRoom: 2,
   photo: {
     src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/New_Orleans%2C_Louisiana_April_2024_-_French_Quarter_balconies_and_crowds.jpg/1280px-New_Orleans%2C_Louisiana_April_2024_-_French_Quarter_balconies_and_crowds.jpg',
     page: 'https://commons.wikimedia.org/wiki/File:New_Orleans,_Louisiana_April_2024_-_French_Quarter_balconies_and_crowds.jpg',
@@ -16,7 +16,13 @@ window.TRAVEL_HUB.trips.push({
 
   dates: [
     { id: 'mar-12', start: '2027-03-12', end: '2027-03-14' },
-    { id: 'mar-5', start: '2027-03-05', end: '2027-03-07', note: 'The cheap flights home to Chicago leave around 6 AM on Sunday, so this weekend costs more.' }
+    { id: 'mar-5', start: '2027-03-05', end: '2027-03-07' }
+  ],
+
+  // Shown by "Why?" beside the prices, under a table the page works out from the prices below. From research/2027-01-01-new-orleans-weekends.md.
+  why: [
+    ['chi', 'it’s the flight home. The cheapest evening flight on Sunday, Mar 7 costs almost twice what it does a week later. That doesn’t look like spring break, because Mar 14 and 21 are cheaper.'],
+    ['sf', 'it’s the flight there. Fares go up on Mar 12 and stay up, which does look like spring break.']
   ],
 
   flights: {
@@ -119,22 +125,25 @@ window.TRAVEL_HUB.trips.push({
     }
   },
 
-  // Hotel `price` is one room for up to 4 people for the whole stay, taxes and fees included. `flex` is the cheapest rate with free cancellation.
+  // Hotel `price` is one room for two people for the whole stay, taxes and fees included. `flex` is the cheapest rate with free cancellation.
+  // `points` is that room for the whole stay in Hyatt points, and null where none were left.
+  hotelNote: 'Most of these rooms have one king bed. A room with two beds cost about the same where we checked.',
   hotels: [
-    { code: 'msyzc', name: 'Hyatt Place Convention Center', search: 'Hyatt Place New Orleans Convention Center', area: 'Warehouse District', rating: 4.0, reviews: '1.3K', sleeps: 4, beds: 'king and a sofa bed',
-      breakfast: true, note: 'The cheapest Hyatt, with the lowest rating of these.', points: { 'mar-12': 15000 },
-      price: { 'mar-5': 470, 'mar-12': 566 }, flex: { 'mar-5': [523, 'Mar 1'], 'mar-12': [661, 'Mar 8'] } },
-    { code: 'msyrn', name: 'Hyatt Regency New Orleans', search: 'Hyatt Regency New Orleans', area: 'Downtown, by the Superdome', rating: 4.4, reviews: '8.3K', sleeps: 4, beds: '2 doubles',
-      price: { 'mar-5': 714, 'mar-12': 688 }, flex: { 'mar-5': [827, 'Mar 1'], 'mar-12': [788, 'Mar 8'] } },
-    { code: 'msyxd', name: 'Hyatt House Downtown', search: 'Hyatt House New Orleans Downtown', area: 'Downtown', rating: 4.4, reviews: '1.7K', sleeps: 4, beds: '2 queens and a den',
-      breakfast: true, points: { 'mar-12': 15000 },
-      price: { 'mar-5': 814, 'mar-12': 699 }, flex: { 'mar-5': [857, 'Mar 1'], 'mar-12': [735, 'Mar 8'] } },
-    { code: 'msyjd', name: 'The Barnett', search: 'The Barnett New Orleans', area: 'Downtown', rating: 4.3, reviews: '2.3K', sleeps: 4, beds: '2 doubles',
-      price: { 'mar-5': 917, 'mar-12': 917 }, flex: { 'mar-5': [1069, 'Mar 2'], 'mar-12': [1069, 'Mar 9'] } },
-    { code: 'msyrf', name: 'Hyatt Centric French Quarter', search: 'Hyatt Centric French Quarter New Orleans', area: 'French Quarter', rating: 4.4, reviews: '2.8K', sleeps: 4, beds: '2 queens', note: 'The only one of these in the French Quarter itself.',
-      price: { 'mar-5': 1125, 'mar-12': 1345 }, flex: { 'mar-5': [1216, 'Mar 1'], 'mar-12': [1386, 'Mar 8'] } },
-    { code: 'msyum', name: 'Maison Métier', search: 'Maison Metier New Orleans', area: 'Downtown', rating: 4.6, reviews: '363', sleeps: 4, beds: '2 doubles', note: 'The splurge.',
-      price: { 'mar-5': 1847, 'mar-12': 1853 }, flex: { 'mar-5': [2149, 'Mar 1'], 'mar-12': [2149, 'Mar 8'] } }
+    { code: 'msyzc', name: 'Hyatt Place Convention Center', search: 'Hyatt Place New Orleans Convention Center', area: 'Warehouse District', rating: 4.0, reviews: '1.3K', sleeps: 2, beds: 'king and a sofa bed',
+      breakfast: true, note: 'The cheapest Hyatt, with the lowest rating of these.',
+      price: { 'mar-5': 450, 'mar-12': 546 }, flex: { 'mar-5': [499, 'Mar 1'], 'mar-12': [638, 'Mar 8'] }, points: { 'mar-5': 30000, 'mar-12': 30000 } },
+    { code: 'msyrn', name: 'Hyatt Regency New Orleans', search: 'Hyatt Regency New Orleans', area: 'Downtown, by the Superdome', rating: 4.4, reviews: '8.3K', sleeps: 2, beds: { 'mar-5': '2 doubles', 'mar-12': '1 king' },
+      price: { 'mar-5': 614, 'mar-12': 587 }, flex: { 'mar-5': [709, 'Mar 1'], 'mar-12': [671, 'Mar 8'] }, points: { 'mar-5': 40000, 'mar-12': 40000 } },
+    { code: 'msyxd', name: 'Hyatt House Downtown', search: 'Hyatt House New Orleans Downtown', area: 'Downtown', rating: 4.4, reviews: '1.7K', sleeps: 2, beds: 'king and a den',
+      breakfast: true, note: 'On Mar 12 to 14 it costs only a little more than Hyatt Place, and the same points.',
+      price: { 'mar-5': 693, 'mar-12': 587 }, flex: { 'mar-5': [728, 'Mar 1'], 'mar-12': [618, 'Mar 8'] }, points: { 'mar-5': null, 'mar-12': 30000 } },
+    { code: 'msyjd', name: 'The Barnett', search: 'The Barnett New Orleans', area: 'Downtown', rating: 4.3, reviews: '2.3K', sleeps: 2, beds: '1 king',
+      price: { 'mar-5': 777, 'mar-12': 777 }, flex: { 'mar-5': [904, 'Mar 2'], 'mar-12': [904, 'Mar 9'] }, points: { 'mar-5': 40000, 'mar-12': 40000 } },
+    { code: 'msyrf', name: 'Hyatt Centric French Quarter', search: 'Hyatt Centric French Quarter New Orleans', area: 'French Quarter', rating: 4.4, reviews: '2.8K', sleeps: 2, beds: { 'mar-5': '1 king', 'mar-12': '1 king, with a balcony' },
+      note: 'The only one of these in the French Quarter itself, and good value on points.',
+      price: { 'mar-5': 908, 'mar-12': 1119 }, flex: { 'mar-5': [981, 'Mar 1'], 'mar-12': [1154, 'Mar 8'] }, points: { 'mar-5': 40000, 'mar-12': 40000 } },
+    { code: 'msyum', name: 'Maison Métier', search: 'Maison Metier New Orleans', area: 'Downtown', rating: 4.6, reviews: '363', sleeps: 2, beds: '1 king', note: 'The splurge.',
+      price: { 'mar-5': 1687, 'mar-12': 1692 }, flex: { 'mar-5': [1961, 'Mar 1'], 'mar-12': [1961, 'Mar 8'] }, points: { 'mar-5': 60000, 'mar-12': 60000 } }
   ],
 
   // Airbnb `price` is the whole place for the whole stay with Airbnb's fees, before tax. A home with no price for a weekend did not come up in that search.
@@ -157,7 +166,6 @@ window.TRAVEL_HUB.trips.push({
   facts: [
     { text: 'March days are about 72°F and nights about 55°F.', source: ['Current Results', 'https://www.currentresults.com/Weather/US/average-city-temperatures-in-march.php'] },
     { text: 'The Irish Channel St. Patrick’s Day parade is Saturday, Mar 13. Fun if you want it, and busier streets if you don’t.', source: ['Parade club', 'https://www.irishchannelno.org/'] },
-    { text: 'Mar 12 to 14 is the better weekend. On Mar 5 to 7 the cheap flights home to Chicago leave around 6 AM on Sunday.' },
     { text: 'From San Francisco the good fares have one stop. The nonstops on United cost more.' }
   ]
 });
