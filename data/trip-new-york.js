@@ -1,4 +1,5 @@
-/* New York in March. Flights, hotels, points, Airbnbs and facts: research/2027-01-01-new-york.md. In every flight and stay list the first row is the suggestion. */
+/* New York in March. Flights, hotels, points and facts: research/2027-01-01-new-york.md. Locations and Hyatt Regency Times Square: research/2027-01-01-locations.md.
+ * In every flight and stay list the first row is the suggestion. */
 (function () {
   // Most Chicago nonstops cost the same on both weekends, so these are spread over the day and the three airports. Totals are for the party of 4.
   const chicagoOut = (lands, time) => [
@@ -26,7 +27,6 @@
     pitch: 'The cheapest flights of the three, but also the coldest in March.',
     home: 'ny',
     people: { chi: 4, sf: 2, ny: 0 },
-    perRoom: 2,
     photo: {
       src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/View_of_Empire_State_Building_from_Rockefeller_Center_New_York_City_dllu.jpg/1280px-View_of_Empire_State_Building_from_Rockefeller_Center_New_York_City_dllu.jpg',
       page: 'https://commons.wikimedia.org/wiki/File:View_of_Empire_State_Building_from_Rockefeller_Center_New_York_City_dllu.jpg',
@@ -39,7 +39,7 @@
     ],
 
     why: [
-      [null, 'Flights cost about the same both weekends, so it’s the place to stay. Most of the hotels here charge more on Mar 12 to 14. The Big East basketball tournament is at Madison Square Garden that week, which may be why.']
+      [null, 'Flights cost about the same both weekends, so it’s the place to stay. Every hotel here charges more on Mar 12 to 14. The Big East basketball tournament is at Madison Square Garden that week, which may be why.']
     ],
 
     flights: {
@@ -93,51 +93,39 @@
 
     // Hotel `price` is one room for two people for the whole stay, taxes and fees included. `flex` is the cheapest rate with free cancellation.
     // `member` marks a price only Hyatt members get, and holds what Google shows without it. `points` is that room for the whole stay in Hyatt points.
+    // `loc` is Google's location score out of 5. Only Manhattan hotels belong here.
     hotelNote: 'Most of these rooms have one bed. Two beds cost about $40 more each where we checked.',
+    onPoints: 'lgajd',   // fewer points than Dream Midtown, with the same location score and a better guest rating
     hotels: [
-      { code: 'lgazc', name: 'Hyatt Place Chelsea', search: 'Hyatt Place New York Chelsea', area: 'Chelsea', rating: 3.8, reviews: '2.4K', sleeps: 2, beds: '1 king',
-        breakfast: true, note: 'The cheapest in cash on Mar 5 to 7, though one of the two lowest rated.',
-        price: { 'mar-5': 420, 'mar-12': 539 }, member: { 'mar-5': 521, 'mar-12': 670 }, flex: { 'mar-5': [434, 'Mar 2'], 'mar-12': [558, 'Mar 9'] }, points: { 'mar-5': 40000, 'mar-12': 40000 } },
-      { code: 'lgazl', name: 'Hyatt Place Long Island City', search: 'Hyatt Place Long Island City New York', area: 'Queens, a few minutes’ walk from the subway', rating: 4.3, reviews: '982', sleeps: 2, beds: '1 king',
-        breakfast: true, note: 'Not in Manhattan. The cheapest in cash on Mar 12 to 14, and the fewest points both weekends.',
-        price: { 'mar-5': 456, 'mar-12': 458 }, flex: { 'mar-5': [533, 'Mar 3'], 'mar-12': [533, 'Mar 10'] }, points: { 'mar-5': 24000, 'mar-12': 27000 } },
-      { code: 'nycdm', name: 'Dream Midtown', search: 'Dream Midtown New York', area: 'Midtown, near Central Park', rating: 3.9, reviews: '2.1K', sleeps: 2, beds: { 'mar-5': '1 queen', 'mar-12': '1 double' },
+      { code: 'nycdm', name: 'Dream Midtown', search: 'Dream Midtown New York', area: 'Midtown', rating: 3.9, reviews: '2.1K', loc: 4.9, near: '7 minutes’ walk to Central Park', beds: { 'mar-5': '1 queen', 'mar-12': '1 double' },
+        note: 'The best location for the money.',
         price: { 'mar-5': 434, 'mar-12': 549 }, flex: { 'mar-5': [434, 'Mar 1'], 'mar-12': [549, 'Mar 8'] }, points: { 'mar-5': 50000, 'mar-12': 50000 } },
-      { code: 'nyczt', name: 'Hyatt Place Times Square', search: 'Hyatt Place Times Square 350 W 39th St New York', area: 'Midtown, near Times Square', rating: 3.8, reviews: '3.4K', sleeps: 2, beds: '1 king',
+      { code: 'lgazc', name: 'Hyatt Place Chelsea', search: 'Hyatt Place New York Chelsea', area: 'Chelsea', rating: 3.8, reviews: '2.4K', loc: 4.1, near: '3 minutes’ walk to the subway, 14 to the Empire State Building', beds: '1 king',
+        breakfast: true, note: 'The cheapest in cash, with the lowest location score of these.',
+        price: { 'mar-5': 420, 'mar-12': 539 }, member: { 'mar-5': 521, 'mar-12': 670 }, flex: { 'mar-5': [434, 'Mar 2'], 'mar-12': [558, 'Mar 9'] }, points: { 'mar-5': 40000, 'mar-12': 40000 } },
+      { code: 'nyczt', name: 'Hyatt Place Times Square', search: 'Hyatt Place Times Square 350 W 39th St New York', area: 'Midtown, by the Port Authority', rating: 3.8, reviews: '3.4K', loc: 4.4, near: '10 minutes by bus to Times Square', beds: '1 king',
         breakfast: true,
         price: { 'mar-5': 468, 'mar-12': 643 }, member: { 'mar-5': 559, 'mar-12': 751 }, flex: { 'mar-5': [559, 'Mar 2'], 'mar-12': [751, 'Mar 9'] }, points: { 'mar-5': 40000, 'mar-12': 40000 } },
-      { code: 'nycaw', name: 'Hyatt Centric Wall Street', search: 'Hyatt Centric Wall Street New York', area: 'Financial District', rating: 4.2, reviews: '1.8K', sleeps: 2, beds: '1 king',
+      { code: 'nycaw', name: 'Hyatt Centric Wall Street', search: 'Hyatt Centric Wall Street New York', area: 'Financial District', rating: 4.2, reviews: '1.8K', loc: 4.5, near: '11 minutes’ walk to the 9/11 Memorial', beds: '1 king',
         price: { 'mar-5': 550, 'mar-12': 628 }, flex: { 'mar-5': [633, 'Mar 2'], 'mar-12': [725, 'Mar 9'] }, points: { 'mar-5': 40000, 'mar-12': 40000 } },
-      { code: 'lgajp', name: 'Park South Hotel', search: 'Park South Hotel New York', area: 'NoMad', rating: 4.5, reviews: '973', sleeps: 2, beds: '1 queen',
+      { code: 'lgajp', name: 'Park South Hotel', search: 'Park South Hotel New York', area: 'NoMad', rating: 4.5, reviews: '973', loc: 4.8, near: '9 minutes by bus to the Empire State Building', beds: '1 queen',
         price: { 'mar-5': 551, 'mar-12': 676 }, flex: { 'mar-5': [551, 'Mar 1'], 'mar-12': [676, 'Mar 8'] }, points: { 'mar-5': null, 'mar-12': null } },
-      { code: 'nycgh', name: 'Hyatt Grand Central', search: 'Hyatt Grand Central New York', area: 'Midtown, by Grand Central', rating: 3.9, reviews: '8.8K', sleeps: 2, beds: '1 queen',
+      { code: 'nycgh', name: 'Hyatt Grand Central', search: 'Hyatt Grand Central New York', area: 'Midtown East', rating: 3.9, reviews: '8.8K', loc: 4.8, near: '2 minutes’ walk to Grand Central', beds: '1 queen',
         price: { 'mar-5': 556, 'mar-12': 611 }, flex: { 'mar-5': [556, 'Mar 1'], 'mar-12': [611, 'Mar 8'] }, points: { 'mar-5': 40000, 'mar-12': 40000 } },
-      { code: 'lgajd', name: 'Hotel 50 Bowery', search: 'Hotel 50 Bowery New York', area: 'Chinatown', rating: 4.5, reviews: '2.2K', sleeps: 2, beds: '1 king',
-        price: { 'mar-5': 611, 'mar-12': 657 }, flex: { 'mar-5': [634, 'Mar 1'], 'mar-12': [683, 'Mar 8'] }, points: { 'mar-5': 40000, 'mar-12': 40000 } }
+      { code: 'lgajd', name: 'Hotel 50 Bowery', search: 'Hotel 50 Bowery New York', area: 'Chinatown', rating: 4.5, reviews: '2.2K', loc: 4.9, near: '11 minutes by bus to the Brooklyn Bridge', beds: '1 king',
+        note: 'As few points as any here, for one of the two best locations.',
+        price: { 'mar-5': 611, 'mar-12': 657 }, flex: { 'mar-5': [634, 'Mar 1'], 'mar-12': [683, 'Mar 8'] }, points: { 'mar-5': 40000, 'mar-12': 40000 } },
+      { code: 'nycrt', name: 'Hyatt Regency Times Square', search: 'Hyatt Regency Times Square', area: 'Midtown, Theater District', rating: 4.5, reviews: '913', loc: 4.8, near: '1 minute’s walk to Times Square', beds: '1 king',
+        price: { 'mar-5': 638, 'mar-12': 807 }, flex: { 'mar-5': [638, 'Mar 1'], 'mar-12': [907, 'Mar 8'] } }
     ],
 
-    // Airbnb `price` is the whole place for the whole stay with Airbnb's fees, before tax. A home with no price for a weekend did not come up in that search.
-    homeNote: 'These are in Jersey City, across the river from Manhattan.',
-    homes: [
-      { room: '1269607709933474268', name: '3-bedroom with a shared rooftop', listing: 'Grand Apt mins toNYC wRooftop & PrivateParking', area: 'The Heights, Jersey City', rating: 4.8, reviews: '102', sleeps: 6, bedrooms: 3, beds: 3, baths: 2.5,
-        note: 'The host says a bus to Times Square stops outside and the PATH train is 10 minutes on foot.', price: { 'mar-5': 635, 'mar-12': 661 }, cancel: { 'mar-5': 'Feb 3', 'mar-12': 'Feb 10' } },
-      { room: '1447128550572473014', name: '2-bedroom with a den', listing: 'Easy to NYC/15 min/-Parking & Laundry/sleep 6', area: 'Jersey City, near Journal Square', rating: 4.85, reviews: '55', sleeps: 6, bedrooms: 2, beds: 3, baths: 2,
-        note: 'The cheapest bed of all. The third queen bed is in the den.', price: { 'mar-5': 502 }, cancel: { 'mar-5': 'Feb 3' } },
-      { room: '1278389821125649342', name: '3-bedroom with eight beds', listing: '3 bedroom 2 bath 25 Min to NYC! Cozy place to stay', area: 'Jersey City', rating: 4.88, reviews: '66', sleeps: 7, bedrooms: 3, beds: 8, baths: 2,
-        note: 'A bed each.', price: { 'mar-12': 610 }, cancel: { 'mar-12': 'Feb 10' } },
-      { room: '1267695202004857018', name: '3-bedroom in the Heights', listing: 'Luxury Jersey City Heights 3BR | 20 Min to NYC', area: 'The Heights, Jersey City', rating: 4.98, reviews: '51', sleeps: 6, bedrooms: 3, beds: 3, baths: 1,
-        note: 'One bathroom for everyone.', price: { 'mar-5': 671, 'mar-12': 706 }, cancel: { 'mar-5': 'Feb 3', 'mar-12': 'Feb 10' } },
-      { room: '1543646263884004325', name: '3-bedroom by Journal Square', listing: 'Cozy Modern Home - 20 mins from NYC + Metlife!', area: 'Journal Square, Jersey City', rating: 4.9, reviews: '30', sleeps: 6, bedrooms: 3, beds: 4, baths: 2,
-        note: 'The host says the PATH train is 8 minutes on foot.', price: { 'mar-5': 720, 'mar-12': 720 }, cancel: { 'mar-5': 'Feb 3', 'mar-12': 'Feb 10' } },
-      { room: '1088432198069891435', name: '3-bedroom house', listing: 'Private 3BR Home • Driveway Parking• 15 min to NYC', area: 'Journal Square, Jersey City', rating: 4.99, reviews: '74', sleeps: 8, bedrooms: 3, beds: 5, baths: 2.5,
-        note: 'A whole house to yourselves, with room for two more.', price: { 'mar-5': 1104, 'mar-12': 1168 }, cancel: { 'mar-5': 'Feb 3', 'mar-12': 'Feb 10' } }
-    ],
-    homeTax: { rate: 0.20625, perNight: 0, url: 'https://www.airbnb.com/help/article/2317' },
+    // No Airbnbs: whole homes can't be rented for a weekend in New York City, and a home in New Jersey is not a good enough location for this list.
+    homes: [],
+    noHomes: { text: 'None to offer. New York City doesn’t let hosts rent out a whole home for under 30 days, and the closest ones that are allowed are across the river in New Jersey.', source: ['NYC 311', 'https://portal.311.nyc.gov/article/?kanumber=KA-03559'] },
 
     facts: [
       { text: 'March days are about 50°F and nights about 36°F, so bring a coat.', source: ['Current Results', 'https://www.currentresults.com/Weather/US/average-city-temperatures-in-march.php'] },
       { text: 'From Chicago, most nonstops cost the same at any hour and to any airport, so pick the time you like.' },
-      { text: 'New York City doesn’t let hosts rent out a whole home for under 30 days. That is why the Airbnbs are in Jersey City.', source: ['NYC 311', 'https://portal.311.nyc.gov/article/?kanumber=KA-03559'] },
       { text: 'The Big East basketball tournament is at Madison Square Garden from Mar 10 to 13.', source: ['amNewYork', 'https://www.amny.com/sports/madison-square-garden-ncaa-bball-10-23-26/'] }
     ]
   });

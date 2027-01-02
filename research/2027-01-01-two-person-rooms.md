@@ -1,7 +1,8 @@
 # March Hyatt hotels with two people in a room, checked 2027-01-01
 
 Both March trips are now planned with two people to a room, so these replace the four-person prices in `2027-01-01-google-hotels-hyatt.md` for San
-Francisco and New Orleans. Mexico City still uses that file.
+Francisco and New Orleans. Mexico City followed later the same day, in `2027-01-01-locations.md`, which also explains why Hyatt Place San Francisco and the Laurel Inn
+came off the page.
 
 How: Google Hotels, "Hyatt hotels in <city>", dates set in the calendar, 2 travelers (the default), both read back on every hotel. Prices tab,
 display switched to **"Stay total"** (nights, taxes and fees), **Official Site** row. Signed out. "Free cancel" is the official site's cheapest

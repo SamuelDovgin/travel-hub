@@ -1,5 +1,5 @@
 /* New Orleans in March. Flights: research/2027-01-01-google-flights.md. Hotels: research/2027-01-01-two-person-rooms.md.
- * Points: research/2027-01-01-hyatt-points.md. Airbnbs: research/2027-01-01-airbnb.md. In every flight and stay list the first row is the suggestion. */
+ * Points: research/2027-01-01-hyatt-points.md. Airbnbs and every location score: research/2027-01-01-locations.md. In every flight and stay list the first row is the suggestion. */
 window.TRAVEL_HUB.trips.push({
   id: 'nola',
   group: 'march',
@@ -7,7 +7,6 @@ window.TRAVEL_HUB.trips.push({
   color: '#6b3fa0',
   pitch: 'Warmer and livelier, but everyone has to fly and it costs the most.',
   people: { chi: 4, sf: 2, ny: 0 },
-  perRoom: 2,
   photo: {
     src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/New_Orleans%2C_Louisiana_April_2024_-_French_Quarter_balconies_and_crowds.jpg/1280px-New_Orleans%2C_Louisiana_April_2024_-_French_Quarter_balconies_and_crowds.jpg',
     page: 'https://commons.wikimedia.org/wiki/File:New_Orleans,_Louisiana_April_2024_-_French_Quarter_balconies_and_crowds.jpg',
@@ -126,40 +125,41 @@ window.TRAVEL_HUB.trips.push({
   },
 
   // Hotel `price` is one room for two people for the whole stay, taxes and fees included. `flex` is the cheapest rate with free cancellation.
-  // `points` is that room for the whole stay in Hyatt points, and null where none were left.
+  // `points` is that room for the whole stay in Hyatt points, and null where none were left. `loc` is the location score out of 5: Google's for
+  // hotels, guests' own for Airbnbs.
   hotelNote: 'Most of these rooms have one king bed. A room with two beds cost about the same where we checked.',
   hotels: [
-    { code: 'msyzc', name: 'Hyatt Place Convention Center', search: 'Hyatt Place New Orleans Convention Center', area: 'Warehouse District', rating: 4.0, reviews: '1.3K', sleeps: 2, beds: 'king and a sofa bed',
+    { code: 'msyzc', name: 'Hyatt Place Convention Center', search: 'Hyatt Place New Orleans Convention Center', area: 'Warehouse District', rating: 4.0, reviews: '1.3K', loc: 4.3, near: '7 minutes by taxi to Jackson Square', beds: 'king and a sofa bed',
       breakfast: true, note: 'The cheapest Hyatt, with the lowest rating of these.',
       price: { 'mar-5': 450, 'mar-12': 546 }, flex: { 'mar-5': [499, 'Mar 1'], 'mar-12': [638, 'Mar 8'] }, points: { 'mar-5': 30000, 'mar-12': 30000 } },
-    { code: 'msyrn', name: 'Hyatt Regency New Orleans', search: 'Hyatt Regency New Orleans', area: 'Downtown, by the Superdome', rating: 4.4, reviews: '8.3K', sleeps: 2, beds: { 'mar-5': '2 doubles', 'mar-12': '1 king' },
+    { code: 'msyrn', name: 'Hyatt Regency New Orleans', search: 'Hyatt Regency New Orleans', area: 'Downtown, by the Superdome', rating: 4.4, reviews: '8.3K', loc: 4.4, near: '10 minutes by taxi to Jackson Square', beds: { 'mar-5': '2 doubles', 'mar-12': '1 king' },
       price: { 'mar-5': 614, 'mar-12': 587 }, flex: { 'mar-5': [709, 'Mar 1'], 'mar-12': [671, 'Mar 8'] }, points: { 'mar-5': 40000, 'mar-12': 40000 } },
-    { code: 'msyxd', name: 'Hyatt House Downtown', search: 'Hyatt House New Orleans Downtown', area: 'Downtown', rating: 4.4, reviews: '1.7K', sleeps: 2, beds: 'king and a den',
+    { code: 'msyxd', name: 'Hyatt House Downtown', search: 'Hyatt House New Orleans Downtown', area: 'Downtown', rating: 4.4, reviews: '1.7K', loc: 4.3, near: '9 minutes by taxi to Jackson Square', beds: 'king and a den',
       breakfast: true, note: 'On Mar 12 to 14 it costs only a little more than Hyatt Place, and the same points.',
       price: { 'mar-5': 693, 'mar-12': 587 }, flex: { 'mar-5': [728, 'Mar 1'], 'mar-12': [618, 'Mar 8'] }, points: { 'mar-5': null, 'mar-12': 30000 } },
-    { code: 'msyjd', name: 'The Barnett', search: 'The Barnett New Orleans', area: 'Downtown', rating: 4.3, reviews: '2.3K', sleeps: 2, beds: '1 king',
+    { code: 'msyjd', name: 'The Barnett', search: 'The Barnett New Orleans', area: 'Downtown', rating: 4.3, reviews: '2.3K', loc: 4.6, near: '7 minutes by taxi to Jackson Square', beds: '1 king',
       price: { 'mar-5': 777, 'mar-12': 777 }, flex: { 'mar-5': [904, 'Mar 2'], 'mar-12': [904, 'Mar 9'] }, points: { 'mar-5': 40000, 'mar-12': 40000 } },
-    { code: 'msyrf', name: 'Hyatt Centric French Quarter', search: 'Hyatt Centric French Quarter New Orleans', area: 'French Quarter', rating: 4.4, reviews: '2.8K', sleeps: 2, beds: { 'mar-5': '1 king', 'mar-12': '1 king, with a balcony' },
-      note: 'The only one of these in the French Quarter itself, and good value on points.',
+    { code: 'msyrf', name: 'Hyatt Centric French Quarter', search: 'Hyatt Centric French Quarter New Orleans', area: 'French Quarter', rating: 4.4, reviews: '2.8K', loc: 4.8, near: '13 minutes’ walk to Jackson Square', beds: { 'mar-5': '1 king', 'mar-12': '1 king, with a balcony' },
+      note: 'The best location: the only one in the French Quarter itself. Good value on points.',
       price: { 'mar-5': 908, 'mar-12': 1119 }, flex: { 'mar-5': [981, 'Mar 1'], 'mar-12': [1154, 'Mar 8'] }, points: { 'mar-5': 40000, 'mar-12': 40000 } },
-    { code: 'msyum', name: 'Maison Métier', search: 'Maison Metier New Orleans', area: 'Downtown', rating: 4.6, reviews: '363', sleeps: 2, beds: '1 king', note: 'The splurge.',
+    { code: 'msyum', name: 'Maison Métier', search: 'Maison Metier New Orleans', area: 'Downtown', rating: 4.6, reviews: '363', loc: 4.4, near: '7 minutes by taxi to Jackson Square', beds: '1 king', note: 'The splurge.',
       price: { 'mar-5': 1687, 'mar-12': 1692 }, flex: { 'mar-5': [1961, 'Mar 1'], 'mar-12': [1961, 'Mar 8'] }, points: { 'mar-5': 60000, 'mar-12': 60000 } }
   ],
 
-  // Airbnb `price` is the whole place for the whole stay with Airbnb's fees, before tax. A home with no price for a weekend did not come up in that search.
+  // Airbnb `price` is the whole place for the whole stay with Airbnb's fees, before tax. A home with no price for a weekend is taken then.
   homes: [
-    { room: '50719300', name: 'Modern 3-bedroom house', listing: 'Entire Modern House, 5 blocks 2 French Qrtr & Jazz', area: 'Bienville Street, 5 blocks from the French Quarter', rating: 4.92, reviews: '300', sleeps: 6, bedrooms: 3, beds: 5, baths: 3,
-      price: { 'mar-12': 1138 }, cancel: { 'mar-12': 'Feb 10' } },
-    { room: '51687025', name: '3-bedroom in Mid-City', listing: 'Jazz Quarters of New Orleans', area: 'Mid-City, near the streetcar', rating: 4.93, reviews: '127', sleeps: 6, bedrooms: 3, beds: 5, baths: 2,
-      note: 'The cheapest bed of all, a streetcar ride from the French Quarter.', price: { 'mar-12': 680 }, cancel: { 'mar-12': 'Mar 7' } },
-    { room: '54279363', name: '3-bedroom in Tremé', listing: 'Spacious Treme Home, 5 Beds', area: 'Tremé, near the French Quarter', rating: 4.82, reviews: '119', sleeps: 6, bedrooms: 3, beds: 5, baths: 2.5,
-      price: { 'mar-5': 740 } },
-    { room: '34575197', name: '3-bedroom on Ursulines', listing: 'Sunshine on Ursuline', area: 'Tremé, 6 blocks from the French Quarter', rating: 4.89, reviews: '323', sleeps: 6, bedrooms: 3, beds: 3, baths: 2,
-      price: { 'mar-5': 941 }, cancel: { 'mar-5': 'Feb 19' } },
-    { room: '42840930', name: '3-bedroom bungalow', listing: 'Charming Bungalow Steps from French Quarter', area: 'Tremé, a few blocks from the French Quarter', rating: 4.99, reviews: '220', sleeps: 6, bedrooms: 3, beds: 4, baths: 2,
-      price: { 'mar-5': 1281 }, cancel: { 'mar-5': 'Feb 3' } },
-    { room: '12385245', name: '3-bedroom on Frenchmen Street', listing: 'French Quarter Courtyard & Frenchmen Street 1', area: 'Marigny, the quiet end of Frenchmen Street', rating: 4.98, reviews: '316', sleeps: 6, bedrooms: 3, beds: 4, baths: 2.5,
-      note: 'Closest to the live music.', price: { 'mar-5': 1345, 'mar-12': 1542 } }
+    { room: '228560', name: 'Creole cottage in the Marigny', listing: 'Boheme de Marigny - Historic Creole Cottage', area: 'Marigny, next to the French Quarter', rating: 4.81, reviews: '141', loc: 5, near: '10 minutes’ walk to the French Quarter', sleeps: 6, bedrooms: 3, beds: 3, baths: 3,
+      note: 'The bars and music on Frenchmen Street are 2 minutes away.', price: { 'mar-5': 1250, 'mar-12': 1250 }, cancel: { 'mar-5': 'Mar 4', 'mar-12': 'Mar 11' } },
+    { room: '1435492649204936425', name: 'Downtown 3-bedroom with a balcony', listing: '3BR Apartment w/ Balcony | Near French Quarter', area: 'Downtown', rating: 5, reviews: '41', loc: 5, near: '12 minutes’ walk to the French Quarter', sleeps: 7, bedrooms: 3, beds: 3, baths: 2,
+      note: 'Three king beds.', price: { 'mar-5': 1362, 'mar-12': 1415 }, cancel: { 'mar-5': 'Feb 3', 'mar-12': 'Feb 10' } },
+    { room: '1671207542815168244', name: 'Warehouse District 3-bedroom', listing: 'The Luzianne - Luxurious 3-Bedroom Suite', area: 'Warehouse District', rating: 4.86, reviews: '14', loc: 4.9, near: '5 minutes’ walk to the WWII Museum', sleeps: 6, bedrooms: 3, beds: 3, baths: 3,
+      note: 'Three king beds and three bathrooms. Still new, with few reviews.', price: { 'mar-5': 1387, 'mar-12': 1337 } },
+    { room: '12385245', name: '3-bedroom on Frenchmen Street', listing: 'French Quarter Courtyard & Frenchmen Street 1', area: 'Marigny, the quiet end of Frenchmen Street', rating: 4.98, reviews: '316', loc: 4.9, sleeps: 6, bedrooms: 3, beds: 4, baths: 2.5,
+      price: { 'mar-5': 1345, 'mar-12': 1542 } },
+    { room: '48429939', name: 'Downtown penthouse', listing: '3 BD 2BA Penthouse Apt Downtown New Orleans CBD', area: 'Downtown', rating: 4.83, reviews: '388', loc: 4.9, near: '5 minutes’ walk to Lafayette Square', sleeps: 6, bedrooms: 3, beds: 3, baths: 2,
+      note: 'Three king beds.', price: { 'mar-5': 1385, 'mar-12': 1598 }, cancel: { 'mar-5': 'Feb 3', 'mar-12': 'Feb 10' } },
+    { room: '25279375', name: 'Downtown 3-bedroom with city views', listing: 'Large Downtown 3BR, City Views, Free Parking', area: 'Downtown, near the Warehouse District', rating: 4.8, reviews: '354', loc: 4.9, near: '5 minutes’ walk to the Ogden Museum', sleeps: 6, bedrooms: 3, beds: 4, baths: 2,
+      price: { 'mar-5': 1326 }, cancel: { 'mar-5': 'Feb 3' } }
   ],
   homeTax: { rate: 0.1675, perNight: 20.5, url: 'https://www.airbnb.com/help/article/2307' },
 

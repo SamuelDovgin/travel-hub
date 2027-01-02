@@ -38,19 +38,20 @@ The archive is a complete page of its own: open `archive/index.html`, or use the
 
 - **Home:** choose where you fly from. The three March trips, the October trip and the table of what each person would pay follow that choice.
 - **Pay for the hotel with:** cash to start with. Switch to Hyatt points and every estimate changes: cards, table, trip pages and the copied text then
-  show flights in dollars plus a share of the hotel in points. Airbnbs stay in cash, and a hotel with no rooms left on points can't be picked.
+  show flights in dollars plus a share of the hotel in points. Airbnbs stay in cash, and a hotel with no rooms left on points, or not checked yet, can't be picked.
 - **Why?** next to the New Orleans and New York weekends shows how far apart they are for each city, split into flights and bed, and the likely
   reason. It opens by pointing, tapping or pressing Enter. It is there only when the weekends cost different amounts, so in points New York has none.
 - **Trip page:** choose the weekend, your flights there and back, and a place to stay. **You'd pay about** and the total for everyone
   update as you click. Flights and prices for the other cities are one tap away in the same spot.
 - **Who's coming:** change how many people come from each city. Rooms and shares adjust. An Airbnb that is too small is greyed out.
-- **Most people in a hotel room:** 3 or 2, for Mexico City only. In March it is always two to a room, so the page doesn't bring it up.
+- **Location:** every place shows a location score and one fact about where it is. Scores come from Google for hotels and from guests for Airbnbs, and nothing weak is listed.
+  New York has no Airbnbs, because whole homes can't be rented there for a weekend. The page says so.
 - **San Francisco and New York trips:** the people who live there need no flight and no bed. Once at least one of them is coming, a switch adds
   them to the place to stay.
 - **Member prices:** two of the New York hotels show Hyatt's member price, which Google leaves out. Those rows say so, give the price without it and
   link to Hyatt. Joining World of Hyatt is free.
 - **Copy my pick for the group chat** copies a short text with your flights, place, cost and a link that opens the page with the same
-  choices. Every choice is kept in the address, so the address bar works too.
+  choices. Every choice is kept in the address, so the address bar works too. A link that names a place no longer on the list opens with the suggested one and says so.
 
 ## How the numbers work
 
@@ -59,7 +60,7 @@ flights per person   = (outbound total + return total) ÷ people in that city's 
                        or the round-trip price, where the airline sells one for less (Aeromexico)
 
 hotel, everyone      = the price of each room for the whole stay, taxes and fees included
-                       rooms = people ÷ most people in a room, rounded up; people are spread evenly
+                       rooms = people ÷ 2, rounded up: never more than two people in a room, on any trip
 Airbnb, everyone     = price for the whole stay × (1 + tax rate) + any nightly tax × nights
 place to stay, each  = that total ÷ everyone who needs a bed
 paying in points     = the same rooms at each one's points price, ÷ the same people; the cash price drops out
@@ -73,7 +74,8 @@ at Hyatt Place take three rooms at $546, so `3 × 546 ÷ 6 = $273` each. That is
 everyone together is `4 × 751 + 2 × 856 = $4,716`. In points the rooms are 30,000 each, so it is $478 plus `3 × 30,000 ÷ 6 = 15,000` points.
 
 - **Rounding.** Flights and the place to stay are each rounded to a dollar per person first, so the figures always add up.
-- **Two in a room.** March hotel prices are for the cheapest room for two people, which usually has one king bed.
+- **Two in a room.** Every hotel price is for the cheapest room for two people, which usually has one king bed.
+- **Airbnb prices** can depend on the number of people. Two in Mexico City cost more for seven than for six.
 - **Airbnb tax** is an estimate from Airbnb's published rates; the checkout page has the final figure.
 - **The home page table** prices each column as if at least one person came from that city, so New York always has a number.
 - **Points** come from hyatt.com's points calendar and cover a standard room. Hyatt waives resort fees on those nights. Wherever the

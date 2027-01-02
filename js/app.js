@@ -60,9 +60,11 @@
   /* ---------- 3. What the visitor has chosen ---------- */
   const S = { from: CITIES[0].id, pay: 'cash', trips: {} };
   const more = {};      // lists opened with "Show more", for this visit only
-  const fresh = (t) => ({ date: t.dates[0].id, people: Object.assign({}, t.people), join: false, perRoom: t.perRoom, stay: null, fly: {} });
+  const fresh = (t) => ({ date: t.dates[0].id, people: Object.assign({}, t.people), join: false, stay: null, fly: {} });
   TRIPS.forEach((t) => { S.trips[t.id] = fresh(t); });
-  const MOST = 8;
+  const MOST = 8;       // people from one city
+  const PER_ROOM = 2;   // never more than two people in a hotel room. Prices count on it, and the page doesn't bring rooms up.
+  const roomsFor = (n) => Math.max(1, Math.ceil(n / PER_ROOM));
 
   /* ---------- 4. The math ---------- */
   /* Whoever is looking counts as coming, so their city never drops below one person. */
@@ -79,25 +81,29 @@
     return (round != null ? round : out.total + back.total) / f.party;
   }
 
-  /* What a place costs the whole group. A hotel needs as many rooms as it takes: people are spread evenly and each room costs what Hyatt asks
-     for that many, in cash or in points. An Airbnb is one price for everyone plus estimated tax, and always cash.
+  /* What a place costs the whole group. A hotel takes as many rooms as two people to a room needs, and every room costs what Hyatt asks for two,
+     in cash or in points. An Airbnb is one price for everyone plus estimated tax, and always cash.
      `no` is why the group can't have it: [for the price column, for a sentence]. */
-  function stayCost(t, p, d, n, perRoom, pay) {
+  function stayCost(t, p, d, n, pay) {
     if (p.kind === 'airbnb') {
-      return { cash: p.price[d.id] * (1 + t.homeTax.rate) + t.homeTax.perNight * nights(d), points: 0, rooms: [], no: n > p.sleeps ? ['Too small for ' + n, 'is too small for ' + n] : null };
+      return { cash: homePrice(p, d, n) * (1 + t.homeTax.rate) + t.homeTax.perNight * nights(d), points: 0, no: n > p.sleeps ? ['Too small for ' + n, 'is too small for ' + n] : null };
     }
     const price = pay === 'points' ? (p.points || {})[d.id] : p.price[d.id];
-    if (price == null) return { cash: 0, points: 0, rooms: [], no: price === null ? ['None left on points', 'has no rooms left on points that weekend'] : ['Points not checked', 'has no points price yet'] };
-    const steps = typeof price === 'number' ? [p.sleeps] : Object.keys(price).map(Number).sort((a, b) => a - b);   // { 2: 649, 3: 777 } is by people in the room
-    const rooms = Math.max(1, Math.ceil(n / Math.min(p.sleeps, perRoom, steps[steps.length - 1]))), sizes = [];
-    for (let i = 0; i < rooms; i++) sizes.push(Math.floor(n / rooms) + (i < n % rooms ? 1 : 0));
-    const total = sum(sizes.map((k) => (typeof price === 'number' ? price : price[steps.find((s) => s >= k)])));
-    return { cash: pay === 'points' ? 0 : total, points: pay === 'points' ? total : 0, rooms: sizes, no: null };
+    if (price == null) return { cash: 0, points: 0, no: price === null ? ['None left on points', 'has no rooms left on points that weekend'] : ['Points not checked', 'hasn’t been checked on points'] };
+    const total = price * roomsFor(n);
+    return { cash: pay === 'points' ? 0 : total, points: pay === 'points' ? total : 0, no: null };
+  }
+  /* Some hosts charge for extra guests: { 6: 774, 7: 912 } is the price for up to six people and for seven. */
+  function homePrice(p, d, n) {
+    const price = p.price[d.id];
+    if (typeof price === 'number') return price;
+    const sizes = Object.keys(price);   // whole numbers, so they come smallest first
+    return price[sizes.find((k) => +k >= n) || sizes[sizes.length - 1]];
   }
 
-  const openOn = (t, dateId, kind) => t.places.filter((p) => p.kind === kind && p.price[dateId] != null);
-  /* Where two to a room is a given, the page doesn't bring rooms up. */
-  const sharesRooms = (t) => t.perRoom > 2;
+  /* What can be had that weekend, the suggestion first. On points a trip can suggest another hotel than in cash (`onPoints`). */
+  const openOn = (t, dateId, kind, pay) => t.places.filter((p) => p.kind === kind && p.price[dateId] != null)
+    .sort((a, b) => (pay === 'points' ? (b.id === t.onPoints) - (a.id === t.onPoints) : 0));
 
   /* Everything about one trip on one weekend. `as` prices it for someone from that city even if nobody from there is coming yet. */
   function work(t, dateId, as) {
@@ -106,9 +112,9 @@
     const needsBed = (c) => c !== t.home || st.join;
     const n = sum(CITIES.map((c) => count[c.id])), beds = sum(CITIES.map((c) => (needsBed(c.id) ? count[c.id] : 0)));
     const pay = S.pay === 'points' && t.hotels.some((h) => h.points && h.points[d.id]) ? 'points' : 'cash';
-    const costOf = (p, how) => stayCost(t, p, d, beds, st.perRoom, how || pay);
+    const costOf = (p, how) => stayCost(t, p, d, beds, how || pay);
     const wanted = st.stay && byId(t.places, st.stay);
-    const stay = wanted && wanted.price[d.id] != null && !costOf(wanted).no ? wanted : openOn(t, d.id, 'hyatt').find((p) => !costOf(p).no);
+    const stay = wanted && wanted.price[d.id] != null && !costOf(wanted).no ? wanted : openOn(t, d.id, 'hyatt', pay).find((p) => !costOf(p).no);
     const bed = costOf(stay);
     // Rounded first, so every dollar figure on the page adds up to the totals beside it.
     const share = (v) => (beds ? Math.round(v / beds) : 0), each = {};
@@ -137,7 +143,6 @@
       if (st.date !== base.date) q.push('when=' + st.date);
       if (CITIES.some((c) => st.people[c.id] !== base.people[c.id])) q.push('who=' + CITIES.map((c) => c.id + st.people[c.id]).join('.'));
       if (st.join) q.push('join=1');
-      if (st.perRoom !== base.perRoom) q.push('room=' + st.perRoom);
       if (st.stay) q.push('stay=' + st.stay);
       const fly = Object.keys(st.fly).map((k) => {
         const at = k.split('/'), f = t.flights[at[0]][at[1]], leg = (x) => (st.fly[k][x] && st.fly[k][x] !== f[x][0].id ? st.fly[k][x] : '');
@@ -160,8 +165,7 @@
     if (byId(t.dates, q.when)) st.date = q.when;
     (q.who || '').split('.').forEach((x) => { const w = /^([a-z]+)(\d)$/.exec(x); if (w && byId(CITIES, w[1])) st.people[w[1]] = Math.min(MOST, +w[2]); });
     st.join = q.join === '1' && !!t.home;
-    if (+q.room >= 2 && +q.room <= t.perRoom) st.perRoom = Math.floor(+q.room);
-    if (byId(t.places, q.stay)) st.stay = q.stay;
+    if (byId(t.places, q.stay)) st.stay = q.stay; else st.gone = !!q.stay;   // an older link can name a place that has been taken off the list
     (q.fly || '').split(',').forEach((x) => {
       const w = x.split(':'), k = (w[0] || '').split('/'), f = (t.flights[k[0]] || {})[k[1]];
       if (!f) return;
@@ -203,14 +207,10 @@
 
   function footHTML(trips) {
     return '<footer class="foot"><div class="wrap"><p>Prices were checked on ' + fmt(HUB.checked, { month: 'long', day: 'numeric', year: 'numeric' }) + ' and will change. Nothing is booked. ' +
-      'Hotel prices cover the whole stay with taxes and fees. Airbnb prices add our estimate of tax.</p>' +
+      'Hotel prices cover the whole stay with taxes and fees.' + (trips.some((t) => t.homes.length) ? ' Airbnb prices add our estimate of tax.' : '') + '</p>' +
       '<p class="fine">Photos: ' + trips.map((t) => '<a href="' + esc(t.photo.page) + '" target="_blank" rel="noopener noreferrer">' + esc(t.name) + '</a> by ' + esc(t.photo.by) + ', ' + esc(t.photo.license)).join('; ') + '.</p>' +
       '<p class="fine"><a href="archive/index.html">Older plans</a></p></div></footer>';
   }
-
-  const roomsText = (r) => (r.every((k) => k === r[0])
-    ? plural(r.length, 'room') + (r.length === 1 ? ' for ' + r[0] : ', ' + r[0] + (r[0] === 1 ? ' person' : ' people') + ' in each')
-    : r.length + ' rooms: ' + r.slice(0, -1).join(', ') + ' and ' + r[r.length - 1] + ' people');
 
   /* "$139 less", "10,000 more points", or both. Empty when there is no difference. */
   const versus = (cash, points) => [cash ? money(Math.abs(cash)) + (cash > 0 ? ' more' : ' less') : '', points ? NF.format(Math.abs(points)) + (points > 0 ? ' more' : ' fewer') + ' points' : ''].filter(Boolean).join(' and ');
@@ -263,13 +263,13 @@
       line('When', esc(fullDay(w.d.start) + ' to ' + fullDay(w.d.end)), '') +
       (local ? line('Fly', 'You live there', '$0')
         : line('Fly', esc(p.out.airline + ', ' + shortDay(w.d.start) + ' ' + p.out.leave + '. Home ' + (p.back.airline === p.out.airline ? '' : 'on ' + p.back.airline + ', ') + shortDay(w.d.end) + ' ' + p.back.leave), money(me.fly))) +
-      (me.sleep || me.points || !local ? line('Stay', esc(w.stay.name + (sharesRooms(t) && w.bed.rooms.length ? ', ' + plural(w.bed.rooms.length, 'room') + ' for ' + w.beds : '')), me.points ? pts(me.points) : money(me.sleep)) : line('Stay', 'At home', '$0')) +
+      (me.sleep || me.points || !local ? line('Stay', esc(w.stay.name), me.points ? pts(me.points) : money(me.sleep)) : line('Stay', 'At home', '$0')) +
       '</dl><div class="stub"><p><span>You’d pay about</span>' + big(me) + '</p><p><span>All ' + w.n + ' together</span>' + big(w.all, 'sm') + '</p>' +
       '<a class="btn" id="go-' + t.id + '" href="' + href(t) + '">See flights and places to stay</a></div>';
   }
 
   function tableSay() {
-    const own = TRIPS.some((t) => /[?&](who|join|room|stay|fly)=/.test(query(t)));
+    const own = TRIPS.some((t) => /[?&](who|join|stay|fly)=/.test(query(t)));
     return (S.pay === 'points' ? 'Flights in cash and a share of the hotel in Hyatt points' : 'Flights plus a share of the place to stay') + ', with ' + (own ? 'your' : 'the suggested') + ' picks. The New York column assumes one person joins from there.';
   }
 
@@ -355,27 +355,27 @@
     const d = w.d, c = w.costOf(p), on = p.id === w.stay.id, hotel = p.kind === 'hyatt', paid = hotel && w.pay === 'points';
     const swap = hotel && w.costOf(p, paid ? 'cash' : 'points');   // the same hotel, paid the other way
     const beds = p.beds && typeof p.beds === 'object' ? p.beds[d.id] : p.beds, flex = p.flex && p.flex[d.id], until = p.cancel && p.cancel[d.id];
-    const room = !hotel || c.no ? '' : sharesRooms(w.t) ? roomsText(c.rooms) : (paid ? pts(p.points[d.id]) : money(p.price[d.id])) + ' a room';
+    const room = !hotel || c.no ? '' : (paid ? pts(p.points[d.id]) : money(p.price[d.id])) + ' a room';
     const facts = hotel ? [room, paid ? '' : beds, p.breakfast ? 'free breakfast' : ''] : ['sleeps ' + p.sleeps, plural(p.bedrooms, 'bedroom'), plural(p.beds, 'bed'), plural(p.baths, 'bath')];
-    const cancel = !hotel ? (until ? 'Free to cancel before ' + until + '.' : 'No free cancellation shown.')
+    const cancel = !hotel ? (until ? 'Free to cancel before ' + until + '.' : 'Free to cancel only in the first 24 hours after booking.')
       : paid || !flex ? ''
         : flex[0] == null || flex[0] === p.price[d.id] ? 'Free to cancel until ' + flex[1] + '.'
-          : 'Add ' + money((flex[0] - p.price[d.id]) * c.rooms.length / w.beds) + ' each to be able to cancel until ' + flex[1] + '.';
+          : 'Add ' + money((flex[0] - p.price[d.id]) * roomsFor(w.beds) / w.beds) + ' each to be able to cancel until ' + flex[1] + '.';
     const member = p.member && p.member[d.id], club = member && !paid ? 'That is Hyatt’s member price, and joining is free. Google shows ' + money(member) + ' without it.' : '';
     const say = [club, p.note, cancel + (hotel && !paid && swap.no ? ' It ' + swap.no[1] + '.' : '')].filter(Boolean);
-    const each = (x) => (x.points ? pts(x.points / w.beds) : money(x.cash / w.beds)) + ' each', guests = (x) => Math.max.apply(null, x.rooms);
+    const each = (x) => (x.points ? pts(x.points / w.beds) : money(x.cash / w.beds)) + ' each', guests = Math.min(PER_ROOM, w.beds);
     const links = !hotel ? ext(airbnbUrl(p, d, Math.min(w.beds, p.sleeps)), 'See it on Airbnb')
-      : paid ? ext(pointsUrl(p, d, guests(c.no ? swap : c)), 'Points at Hyatt') + ext(hyattUrl(p, d, guests(c.no ? swap : c), w.pay), 'Book at Hyatt') +
-          ext(member ? hyattUrl(p, d, guests(swap), 'cash') : googleHotelUrl(p), 'Or ' + each(swap) + ' in cash')
-        : (member ? ext(hyattUrl(p, d, guests(c), w.pay), 'Member price at Hyatt') + ext(googleHotelUrl(p), 'Compare on Google')
-          : ext(googleHotelUrl(p), 'Price on Google') + ext(hyattUrl(p, d, guests(c), w.pay), 'Book at Hyatt')) +
-          (swap.no ? '' : ext(pointsUrl(p, d, guests(swap)), 'Or ' + each(swap) + (swap.rooms.length === c.rooms.length ? '' : ', in ' + plural(swap.rooms.length, 'room'))));
+      : paid ? ext(pointsUrl(p, d, guests), 'Points at Hyatt') + ext(hyattUrl(p, d, guests, w.pay), 'Book at Hyatt') +
+          ext(member ? hyattUrl(p, d, guests, 'cash') : googleHotelUrl(p), 'Or ' + each(swap) + ' in cash')
+        : (member ? ext(hyattUrl(p, d, guests, w.pay), 'Member price at Hyatt') + ext(googleHotelUrl(p), 'Compare on Google')
+          : ext(googleHotelUrl(p), 'Price on Google') + ext(hyattUrl(p, d, guests, w.pay), 'Book at Hyatt')) +
+          (swap.no ? '' : ext(pointsUrl(p, d, guests), 'Or ' + each(swap)));
     return '<div class="row stay' + (on ? ' is-on' : '') + (c.no ? ' is-off' : '') + '"><label><input type="radio" name="stay" id="stay-' + p.id + '" value="' + p.id + '" data-p="stay"' + (on ? ' checked' : '') + (c.no ? ' disabled' : '') + '>' +
       '<span class="row-main"><b>' + esc(p.name) + '</b>' + (first ? '<span class="tags"><i class="tag good">Suggested</i></span>' : '') + '</span>' +
       '<span class="row-price num">' + (c.no ? '<small>' + c.no[0] + '</small>'
         : '<b>' + (c.points ? NF.format(c.points / w.beds) : money(c.cash / w.beds)) + '</b><small>' + (c.points ? 'points each' : 'each') + '</small><small>' + (c.points ? NF.format(c.points) : money(c.cash)) + ' for ' + (w.beds === 1 ? 'you' : 'all ' + w.beds) + '</small>') + '</span>' +
       '<span class="row-more"><small>' + esc(p.area) + (p.rating ? ' · <span class="num">★ ' + p.rating.toFixed(hotel ? 1 : 2).replace(/0$/, hotel ? '0' : '') + ' (' + p.reviews + ')</span>' : '') + '</small>' +
-      [facts.filter(Boolean).join(' · ')].concat(say).filter(Boolean).map((x) => '<small>' + esc(x) + '</small>').join('') + '</span></label>' +
+      ['Location ' + p.loc.toFixed(1) + ' of 5' + (p.near ? ' · ' + p.near : ''), facts.filter(Boolean).join(' · ')].concat(say).filter(Boolean).map((x) => '<small>' + esc(x) + '</small>').join('') + '</span></label>' +
       '<p class="links">' + links + '</p></div>';
   }
 
@@ -386,22 +386,21 @@
     const head = '<h2 id="h-stay">Where to stay</h2>';
     if (!w.beds) return head + '<p class="sub">Nobody needs a bed yet. Add people under “Who’s coming”.</p>' + join;
     const list = (kind, title, sub) => {
-      const all = openOn(t, w.d.id, kind), size = (p) => w.costOf(p).cash + w.costOf(p).points, off = (p) => (w.costOf(p).no ? 1 : 0);
+      const all = openOn(t, w.d.id, kind, w.pay), size = (p) => w.costOf(p).cash + w.costOf(p).points, off = (p) => (w.costOf(p).no ? 1 : 0);
       const top = all.find((p) => !off(p)), rest = all.filter((p) => p !== top).sort((a, b) => off(a) - off(b) || size(a) - size(b)), rows = top ? [top].concat(rest) : rest;
       const open = more[t.id + kind] || rows.length <= 4, shown = open ? rows : rows.filter((p, i) => i < 3 || p.id === w.stay.id), left = rows.length - shown.length;
       return '<fieldset><legend>' + title + '</legend><p class="fine">' + sub + '</p>' + shown.map((p) => stayRow(w, p, p === top)).join('') +
         (left ? button({ id: 'more-' + kind, a: 'more', v: kind, html: 'Show ' + left + ' more', cls: 'btn ghost' }) : '') + '</fieldset>';
     };
-    const swapped = w.wanted === w.stay || !w.wanted ? '' : '<p class="note">' + esc(w.wanted.name) + ' ' + (w.wanted.price[w.d.id] == null ? 'isn’t available that weekend' : w.costOf(w.wanted).no[1]) + ', so this shows ' + esc(w.stay.name) + '.</p>';
+    const swapped = w.st.gone ? '<p class="note">The place in that link isn’t on the list any more, so this shows ' + esc(w.stay.name) + '.</p>' : w.wanted === w.stay || !w.wanted ? '' : '<p class="note">' + esc(w.wanted.name) + ' ' + (w.wanted.price[w.d.id] == null ? 'isn’t available that weekend' : w.costOf(w.wanted).no[1]) + ', so this shows ' + esc(w.stay.name) + '.</p>';
     const nopoints = S.pay === w.pay ? '' : '<p class="note">None of these hotels had rooms on points for these nights, so the prices are in cash.</p>';
-    const sizes = [4, 3, 2].filter((k) => k <= t.perRoom);
-    return '<header class="head"><div>' + head + '<p class="sub">For ' + people(w.beds) + ', ' + plural(nights(w.d), 'night') + '. Pick one and the totals follow.</p></div></header>' + swapped + nopoints + join +
+    return '<header class="head"><div>' + head + '<p class="sub">For ' + people(w.beds) + ', ' + plural(nights(w.d), 'night') + '. Pick one and the totals follow. Location scores are from Google' + (t.homes.length ? ' for hotels and from guests for Airbnbs' : '') + '.</p></div></header>' + swapped + nopoints + join +
       '<div class="inline narrow"><span>Pay with</span>' + payChoice('staypay') + '</div>' +
       list('hyatt', 'Hyatt hotels', paid
-        ? 'Points for the whole stay, as of ' + monthDay(HUB.pointsChecked) + '. Resort fees are waived, but check for any tax before you confirm. Hyatt books points rooms one at a time and doesn’t show how many are left, so look before anyone moves points.' + (w.st.perRoom > 2 ? ' A third person in a room may cost extra.' : '')
+        ? 'Points for the whole stay, as of ' + monthDay(HUB.pointsChecked) + '. Resort fees are waived, but check for any tax before you confirm. Hyatt books points rooms one at a time and doesn’t show how many are left, so look before anyone moves points.'
         : 'Price for the whole stay with taxes and fees. Google opens without our dates, so set ' + range(w.d) + ' there.' + (t.hotelNote ? ' ' + esc(t.hotelNote) : '')) +
-      (sizes.length > 1 ? '<div class="inline"><span>Most people in a hotel room</span>' + choice('room', 'Most people in a hotel room', sizes.map((k) => ({ a: 'room', v: k, on: k === w.st.perRoom, html: String(k) }))) + '</div>' : '') +
-      list('airbnb', 'Airbnbs', (paid ? 'Hyatt points don’t work here, so these stay in cash. ' : '') + 'One place for the whole group. ' + (t.homeNote ? esc(t.homeNote) + ' ' : '') + 'Includes Airbnb’s fees and our estimate of tax. ' + ext(t.homeTax.url, 'Tax rules'));
+      (!t.homes.length ? '<div class="none"><h3>Airbnbs</h3><p class="fine">' + esc(t.noHomes.text) + sourceLink(t.noHomes.source) + '</p></div>' :
+      list('airbnb', 'Airbnbs', (paid ? 'Hyatt points don’t work here, so these stay in cash. ' : '') + 'One place for the whole group. Includes Airbnb’s fees and our estimate of tax. ' + ext(t.homeTax.url, 'Tax rules')));
   }
 
   const barHTML = (w) => '<div class="wrap">' + [['You', w.each[S.from]], ['All ' + w.n, w.all]].map((x) => '<p><span>' + x[0] + '</span>' + big(x[1]).replace('points', 'pts') + '</p>').join('') + '<button type="button" class="btn" id="copy-bar" data-a="copy">Copy my pick</button></div>';
@@ -526,7 +525,6 @@
     if (a === 'from') S.from = v;
     else if (a === 'pay') S.pay = v;
     else if (a === 'date') st.date = v;
-    else if (a === 'room') st.perRoom = +v;
     else if (a === 'add' || a === 'sub') st.people[v] = coming(st, v) + (a === 'add' ? 1 : -1);
     else if (a === 'more') more[trip.id + v] = true;
     update();
@@ -535,7 +533,7 @@
   document.addEventListener('change', (e) => {
     const p = e.target.getAttribute && e.target.getAttribute('data-p'), st = trip && S.trips[trip.id];
     if (!p || !st) return;
-    if (p === 'stay') st.stay = e.target.value;
+    if (p === 'stay') { st.stay = e.target.value; st.gone = false; }
     else if (p === 'join') st.join = e.target.checked;
     else { const k = st.date + '/' + S.from; st.fly[k] = Object.assign({}, st.fly[k]); st.fly[k][p] = e.target.value; }
     update();

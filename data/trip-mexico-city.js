@@ -1,5 +1,5 @@
-/* Mexico City in October. Flights: research/2027-01-01-google-flights.md. Hotels: research/2027-01-01-google-hotels-hyatt.md.
- * Points: research/2027-01-01-hyatt-points.md. Airbnbs: research/2027-01-01-airbnb.md. In every flight and stay list the first row is the suggestion. */
+/* Mexico City in October. Flights: research/2027-01-01-google-flights.md. Hotels, Airbnbs and every location score: research/2027-01-01-locations.md.
+ * Points: research/2027-01-01-hyatt-points.md. In every flight and stay list the first row is the suggestion. */
 window.TRAVEL_HUB.trips.push({
   id: 'mexico',
   group: 'fall',
@@ -8,7 +8,6 @@ window.TRAVEL_HUB.trips.push({
   pitch: 'A long weekend in late October, when it is mild and the rain is mostly over.',
   people: { chi: 4, sf: 2, ny: 0 },
   maybe: 'ny',
-  perRoom: 3,
   photo: {
     src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Mexico_City_Palacio_de_bellas_artes.jpg/1280px-Mexico_City_Palacio_de_bellas_artes.jpg',
     page: 'https://commons.wikimedia.org/wiki/File:Mexico_City_Palacio_de_bellas_artes.jpg',
@@ -75,33 +74,30 @@ window.TRAVEL_HUB.trips.push({
     }
   },
 
-  // Hotel `price` is one room for the whole stay, taxes and fees included, by how many people are in it. `points` is one room for the whole stay,
-  // and { 2: ... } where Hyatt only had rooms for two on points.
+  // Hotel `price` is one room for two people for the whole stay, taxes and fees included. `flex` is the cheapest rate with free cancellation.
+  // `points` is that room for the whole stay in Hyatt points. `loc` is the location score out of 5: Google's for hotels, guests' own for Airbnbs.
   hotels: [
-    { code: 'mexrm', name: 'Hyatt Regency Insurgentes', search: 'Hyatt Regency Mexico City Insurgentes', area: 'Colonia Nápoles, south of Roma', rating: 4.5, reviews: '668', sleeps: 3, beds: '2 queens',
-      note: 'The best value for a group: two real beds for three people.',
-      price: { 'oct-22': { 2: 649, 3: 777 } }, flex: { 'oct-22': [null, 'Oct 19'] }, points: { 'oct-22': 45000 } },
-    { code: 'mexxs', name: 'Hyatt House Santa Fe', search: 'Hyatt House Mexico City Santa Fe', area: 'Santa Fe, 8 to 9 miles west of Roma', rating: 4.5, reviews: '1.2K', sleeps: 3, beds: 'king and a sofa bed',
-      breakfast: true, note: 'Cheapest, but in a business district far from the sights.',
-      price: { 'oct-22': { 2: 428, 3: 558 } }, points: { 'oct-22': { 2: 13500 } } },
-    { code: 'mexaz', name: 'Andaz Condesa', search: 'Andaz Mexico City Condesa by Hyatt', area: 'Condesa, 7 minutes’ walk from Parque México', rating: 4.4, reviews: '845', sleeps: 3, beds: '2 doubles', note: 'The best location of the Hyatts.',
-      price: { 'oct-22': { 2: 1432, 3: 1591 } }, points: { 'oct-22': 75000 } },
-    { code: 'mexhr', name: 'Hyatt Regency Mexico City', search: 'Hyatt Regency Mexico City Polanco', area: 'Polanco', rating: 4.7, reviews: '10.3K', sleeps: 2, beds: 'king or 2 twins', note: 'The best rated, but it only fits two to a room.',
-      price: { 'oct-22': { 2: 1116 } }, points: { 'oct-22': 75000 } },
-    { code: 'mexph', name: 'Park Hyatt Polanco', search: 'Park Hyatt Mexico City Polanco', area: 'Polanco', sleeps: 4, beds: '2 queens', note: 'Brand new, so there are no guest reviews yet.',
-      price: { 'oct-22': { 4: 3298 } }, flex: { 'oct-22': [null, 'Oct 19'] }, points: { 'oct-22': { 2: 120000 } } }
+    { code: 'mexrm', name: 'Hyatt Regency Insurgentes', search: 'Hyatt Regency Mexico City Insurgentes', area: 'Del Valle, south of Roma and Condesa', rating: 4.5, reviews: '668', loc: 4.2, near: '9 minutes by car to Parque México in Condesa', beds: 'king or 2 queens',
+      note: 'The cheapest by far. The direct bus to Condesa takes 16 minutes.',
+      price: { 'oct-22': 649 }, flex: { 'oct-22': [null, 'Oct 19'] }, points: { 'oct-22': 45000 } },
+    { code: 'mexhr', name: 'Hyatt Regency Mexico City', search: 'Hyatt Regency Mexico City Polanco', area: 'Polanco', rating: 4.7, reviews: '10.3K', loc: 4.6, near: '9 minutes by bus to the Anthropology Museum', beds: 'king or 2 twins', note: 'The best rated, and the best location score of the hotels.',
+      price: { 'oct-22': 1116 }, flex: { 'oct-22': [1311, 'Oct 20'] }, points: { 'oct-22': 75000 } },
+    { code: 'mexaz', name: 'Andaz Condesa', search: 'Andaz Mexico City Condesa by Hyatt', area: 'Condesa', rating: 4.4, reviews: '852', loc: 4.5, near: '7 minutes’ walk to Parque México', beds: 'king or 2 doubles',
+      price: { 'oct-22': 1432 }, flex: { 'oct-22': [null, 'Oct 19'] }, points: { 'oct-22': 75000 } },
+    { code: 'mexph', name: 'Park Hyatt Polanco', search: 'Park Hyatt Mexico City Polanco', area: 'Polanco', loc: 4.5, near: '10 minutes by bus to the Anthropology Museum', beds: '1 king', note: 'Brand new, so there are no guest reviews yet.',
+      price: { 'oct-22': 3047 }, flex: { 'oct-22': [null, 'Oct 19'] }, points: { 'oct-22': 120000 } }
   ],
 
-  // Airbnb `price` is the whole place for the whole stay with Airbnb's fees, before tax.
+  // Airbnb `price` is the whole place for the whole stay with Airbnb's fees, before tax. { 6: 774, 7: 912 } is the price for up to six people and for seven.
   homes: [
-    { room: '15087013', name: '3-bedroom apartment', listing: 'Beautiful apartment full of light', area: 'Roma Norte', rating: 4.95, reviews: '244', sleeps: 7, bedrooms: 3, beds: 6, baths: 2,
-      note: 'The most reviews of these, and a bed for almost everyone.', price: { 'oct-22': 912 }, cancel: { 'oct-22': 'Oct 17' } },
-    { room: '1634364768200821110', name: '4-bedroom penthouse', listing: 'Casa Miravalle, 4 bd Penthouse', area: 'Condesa', rating: 5, reviews: '16', sleeps: 9, bedrooms: 4, beds: 4, baths: 3,
-      note: 'Four king beds. Cheapest here, but still new, with few reviews.', price: { 'oct-22': 783 }, cancel: { 'oct-22': 'Oct 17' } },
-    { room: '42719154', name: '1925 townhouse', listing: 'Casa Mori, 1925 townhouse', area: 'Roma Norte', rating: 4.96, reviews: '181', sleeps: 8, bedrooms: 3, beds: 4, baths: 3.5,
+    { room: '15087013', name: '3-bedroom apartment', listing: 'Beautiful apartment full of light', area: 'Roma Norte', rating: 4.95, reviews: '244', loc: 5, sleeps: 7, bedrooms: 3, beds: 6, baths: 2,
+      note: 'The most reviews of these, and a bed for almost everyone.', price: { 'oct-22': { 6: 774, 7: 912 } }, cancel: { 'oct-22': 'Oct 17' } },
+    { room: '1634364768200821110', name: '4-bedroom penthouse', listing: 'Casa Miravalle, 4 bd Penthouse', area: 'Condesa', rating: 5, reviews: '16', loc: 5, sleeps: 9, bedrooms: 4, beds: 4, baths: 3,
+      note: 'Four king beds. Still new, with few reviews.', price: { 'oct-22': 783 }, cancel: { 'oct-22': 'Oct 17' } },
+    { room: '42719154', name: '1925 townhouse', listing: 'Casa Mori, 1925 townhouse', area: 'Roma Norte', rating: 4.96, reviews: '181', loc: 5, sleeps: 8, bedrooms: 3, beds: 4, baths: 3.5,
       price: { 'oct-22': 1007 }, cancel: { 'oct-22': 'Sep 22' } },
-    { room: '1764638937666457341', name: '4-bedroom flat', listing: 'Alvaro Obregon High end Flat', area: 'Roma Norte', rating: 5, reviews: '13', sleeps: 7, bedrooms: 4, beds: 4, baths: 3.5,
-      price: { 'oct-22': 1232 }, cancel: { 'oct-22': 'Oct 21' } }
+    { room: '1764638937666457341', name: '4-bedroom flat', listing: 'Alvaro Obregon High end Flat', area: 'Roma Norte', rating: 5, reviews: '13', loc: 5, sleeps: 7, bedrooms: 4, beds: 4, baths: 3.5,
+      price: { 'oct-22': { 6: 1097, 7: 1232 } }, cancel: { 'oct-22': 'Oct 21' } }
   ],
   homeTax: { rate: 0.21, perNight: 0, url: 'https://www.airbnb.com/help/article/2288' },
 
